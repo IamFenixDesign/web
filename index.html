@@ -536,8 +536,10 @@ const srcOf=(id,it)=>it.u||(it.f?DIR[id]+"/"+it.f.split("/").map(encodeURICompon
 /* Repositorio de GitHub: se deduce de la dirección de la web (usuario.github.io/repo) */
 const REPO=(()=>{const m=location.hostname.match(/^(.+)\.github\.io$/);if(m){const p=location.pathname.split("/")[1];return m[1]+"/"+(p||m[1]+".github.io")}return"IamFenixDesign/web"})();
 const IMG=/\.(jpe?g|jfif|png|gif|webp|avif|bmp|svg)$/i,VID=/\.(mp4|webm|mov|m4v|ogv|mkv|3gp)$/i,MED={test:n=>IMG.test(n)||VID.test(n)};
-const EXT={fotos:MED,videos:MED,dedicatorias:/\.txt$/i,carta:/\.txt$/i,audio:/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|weba)$/i};
+const EXT={fotos:MED,videos:MED,dedicatorias:{test:n=>/\.txt$/i.test(n)||MED.test(n)},carta:/\.txt$/i,audio:/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|weba)$/i};
 const kindOf=n=>VID.test(n||"")?"vid":"img";
+/* ¿Es una foto o video? (en fotos/ y videos/ siempre; en dedicatorias/ solo si el archivo es imagen o video) */
+const isMed=(id,it)=>id==="fotos"||id==="videos"||(id==="dedicatorias"&&MED.test((it&&(it.f||it.u))||""));
 const nice=f=>{const t=f.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();return t?t[0].toUpperCase()+t.slice(1):f};
 /* Lista los archivos de las carpetas (sin lista.json) y se actualiza sola mientras la web está abierta */
 let apiOff=0;const SIG={};
@@ -625,7 +627,7 @@ b.onclick=()=>{CAT[id]=key;draw(id);const p=bar.closest(".pane");if(p)p.scrollTo
 cs.forEach(([c,l])=>add(c,catName(c),l.length,true))}
 function tile(id,it,k,g){const b=document.createElement("button"),u=srcOf(id,it);b.className="fo";
 const vd=kindOf(it.f||it.u)==="vid";
-b.innerHTML=(id==="fotos"||id==="videos"?(vd?`<div class="th ph vd" style="--h:${(k*67+250)%360}">${u?`<video src="${esc(u)}#t=0.5" preload="metadata" muted playsinline></video>`:""}<span class="pl">${ic("play")}</span></div>`:`<div class="th ph">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:ic("photo")}</div>`):`<div class="th doc">${ic(id==="carta"||id==="dedicatorias"?"mail":"note")}</div>`)+"<b></b>";
+b.innerHTML=(isMed(id,it)?(vd?`<div class="th ph vd" style="--h:${(k*67+250)%360}">${u?`<video src="${esc(u)}#t=0.5" preload="metadata" muted playsinline></video>`:""}<span class="pl">${ic("play")}</span></div>`:`<div class="th ph">${u?`<img src="${esc(u)}" alt="" loading="lazy">`:ic("photo")}</div>`):`<div class="th doc">${ic(id==="carta"||id==="dedicatorias"?"mail":"note")}</div>`)+"<b></b>";
 if(id!=="fotos"&&id!=="videos")b.lastChild.textContent=it.n;b.onclick=()=>view(id,it);g.appendChild(b);const im=b.querySelector("img");if(im){let r=0;im.onerror=()=>{if(r++<20)setTimeout(()=>{im.src=u+(u.includes("?")?"&":"?")+"r="+r},6000)}}}
 function draw(id){const g=$("#fl-"+id);g.innerHTML="";const M=isC(id);let cs=[],hc=false;
 if(M){cs=cats(id);hc=cs.some(([c])=>c!=="");if(!hc)CAT[id]=undefined;else if(CAT[id]===undefined||!cs.some(([c])=>c===CAT[id]))CAT[id]=cs[0][0];paintCats(id,cs,hc)}
@@ -635,15 +637,15 @@ let k=0;
 L.forEach(it=>tile(id,it,k++,g));
 const nf=cs.filter(([c])=>c!=="").length;
 $("#st-"+id).textContent=L.length+(L.length===1?" elemento":" elementos")+(hc?" · "+nf+(nf===1?" categoría":" categorías"):"")}
-async function view(id,it,dir){const u=srcOf(id,it),b=$("#vb"),med=id==="fotos"||id==="videos";
-if(med){if(!(VL&&VL.id===id&&VL.l.includes(it)))VL={id,l:visible(id).slice()};VI=Math.max(0,VL.l.indexOf(it))}else VL=null;
-if(id==="dedicatorias"){VL=null;let t=it.t;if(t==null&&u){t=await readText(id,it);if(t==null)t=""}openLetter(t,"ded");return}
+async function view(id,it,dir){const u=srcOf(id,it),b=$("#vb"),med=isMed(id,it);
+if(med){if(!(VL&&VL.id===id&&VL.l.includes(it)))VL={id,l:visible(id).filter(x=>isMed(id,x))};VI=Math.max(0,VL.l.indexOf(it))}else VL=null;
+if(id==="dedicatorias"&&!med){VL=null;let t=it.t;if(t==null&&u){t=await readText(id,it);if(t==null)t=""}openLetter(t,"ded");return}
 const nn=VL?VL.l.length:0;$("#vp").hidden=$("#vn").hidden=nn<2;
 const tk=++VTK;
 if(med&&u){await new Promise(r=>{const k=kindOf(it.f||it.u)==="vid",m=k?document.createElement("video"):new Image();m[k?"onloadedmetadata":"onload"]=r;m.onerror=r;if(k)m.preload="metadata";m.src=u;setTimeout(r,2500)});if(tk!==VTK)return}
 $("#vw").classList.toggle("fit",med);
-$("#vt").textContent=med?"":it.n;b.innerHTML="";b.classList.remove("vsl","vsr");if(dir){void b.offsetWidth;b.classList.add(dir>0?"vsl":"vsr")}
-if(id==="fotos"||id==="videos"){if(kindOf(it.f||it.u)==="vid")b.innerHTML=u?`<video src="${esc(u)}" controls playsinline></video>`:`<p class="mu">Este video aún no está disponible.</p>`;else b.innerHTML=u?`<img src="${esc(u)}" alt="">`:`<p class="mu">Esta foto aún no está disponible.</p>`}
+$("#vt").textContent=med&&id!=="dedicatorias"?"":it.n;b.innerHTML="";b.classList.remove("vsl","vsr");if(dir){void b.offsetWidth;b.classList.add(dir>0?"vsl":"vsr")}
+if(med){if(kindOf(it.f||it.u)==="vid")b.innerHTML=u?`<video src="${esc(u)}" controls playsinline></video>`:`<p class="mu">Este video aún no está disponible.</p>`;else b.innerHTML=u?`<img src="${esc(u)}" alt="">`:`<p class="mu">Esta foto aún no está disponible.</p>`}
 else{let t=it.t;if(t==null&&u){t=await readText(id,it);if(t==null)t=""}
 const P=String(t||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),sg=x=>x.startsWith("—");
 if(id==="dedicatorias")b.innerHTML=`<article class="note card">${ic("heart")}<h3>${esc(it.n)}</h3>${P.map(p=>sg(p)?`<div class="sig">${esc(p.replace(/^—\s*/,""))}</div>`:`<p>${esc(p)}</p>`).join("")}</article>`;

@@ -243,7 +243,7 @@ dialog video{display:block;width:100%;max-height:70vh;background:#000}
 .cgs{position:relative;height:46px;padding:0;border:2px solid transparent;border-radius:10px;background:var(--tab);color:var(--mu);font-size:1.25rem;font-weight:800;display:grid;place-items:center;cursor:pointer}
 .cgs small{position:absolute;top:2px;left:4px;font-size:.55rem;font-weight:600;opacity:.7}
 .cgs.sel{border-color:var(--acc)}
-.cgs.ok{background:var(--acc);color:#fff}
+.cgs.ok{background:var(--acc);color:#fff;letter-spacing:.04em}
 .cgs.pop{animation:cpop .4s}
 @keyframes cpop{50%{transform:scale(1.2)}}
 .cgcard{padding:14px;border-radius:14px;background:var(--tab);text-align:left}
@@ -648,25 +648,26 @@ $("#cdx").onclick=closeCode;$("#cd").addEventListener("click",e=>{if(e.target===
 /* Minijuego de pistas: lee carta-especial/pistas.txt. Cada línea:  dígito | pregunta | respuesta (varias con /) | ayuda extra (opcional) */
 let GM=false,PS=[],PI=0,PD=new Set(),PTRY=0,PKEY="";
 const pNorm=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
-function pParse(t){const o=[];String(t||"").replace(/^\uFEFF/,"").split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||l[0]==="#")return;const p=l.split("|").map(x=>x.trim());if(p.length<3||!/^\d$/.test(p[0])||!p[1])return;const r=p[2].split("/").map(x=>x.trim()).filter(Boolean);if(!r.length)return;o.push({d:p[0],q:p[1],r,a:r.map(pNorm).filter(Boolean),h:p[3]||""})});return o.slice(0,CODE_N)}
+function pParse(t){const o=[];String(t||"").replace(/^\uFEFF/,"").split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||l[0]==="#")return;const p=l.split("|").map(x=>x.trim());if(p.length<3||!/^\d{1,8}$/.test(p[0])||!p[1])return;const r=p[2].split("/").map(x=>x.trim()).filter(Boolean);if(!r.length)return;o.push({d:p[0],q:p[1],r,a:r.map(pNorm).filter(Boolean),h:p[3]||""})});let t2=0;return o.filter(q=>(t2+=q.d.length)<=CODE_N)}
+const pAll=()=>PS.map(q=>q.d).join("");
 function pSaved(){try{const j=JSON.parse(localStorage.getItem("isa:pistas")||"null");return j&&j.k===PKEY&&Array.isArray(j.s)?new Set(j.s):new Set()}catch(e){return new Set()}}
 function pSave(){try{localStorage.setItem("isa:pistas",JSON.stringify({k:PKEY,s:[...PD]}))}catch(e){}}
 function pKeys(){GM=false;$("#cd .cdc").classList.remove("gm");$("#cgo").hidden=!PS.length}
 async function loadPistas(){const t=await readText("carta",{f:"pistas.txt"});if(t==null)return;const p=pParse(t);if(!p.length)return;PS=p;PKEY=String(h53("pistas:"+t));PD=pSaved();$("#cgo").hidden=GM;if(GM)pDraw()}
 function pOpen(){if(!PS.length)return;GM=true;PTRY=0;const n=PS.findIndex((_,i)=>!PD.has(i));PI=n<0?0:n;$("#cd .cdc").classList.add("gm");pDraw()}
 function pDraw(pop,focus){const done=PS.length>0&&PD.size>=PS.length,N=PS.length,p=PS[PI];
- const slots=PS.map((q,i)=>`<button type="button" class="cgs${PD.has(i)?" ok":""}${i===PI&&!done?" sel":""}${pop===i?" pop":""}" data-i="${i}" aria-label="Pista ${i+1}${PD.has(i)?": número "+q.d:""}">${PD.has(i)?q.d:"?"}<small>${i+1}</small></button>`).join("");
+ const slots=PS.map((q,i)=>`<button type="button" class="cgs${PD.has(i)?" ok":""}${i===PI&&!done?" sel":""}${pop===i?" pop":""}" data-i="${i}" aria-label="Pista ${i+1}${PD.has(i)?": "+q.d:""}">${PD.has(i)?q.d:"?"}<small>${i+1}</small></button>`).join("");
  let card;
- if(done){card=`<p class="cgn">¡Clave completa!</p><div class="cgd">${PS.map(q=>`<b>${q.d}</b>`).join("")}</div><p class="cgq" style="text-align:center">Ya descubriste todas las cifras. Ahora solo falta escribirlas en el teclado.</p><button type="button" class="cgp" id="cgf">${N===CODE_N?"Escribir la clave":"Ir al teclado"}</button>`}
- else if(PD.has(PI)){card=`<p class="cgn">Pista ${PI+1} de ${N}</p><p class="cgq">${esc(p.q)}</p><p class="cgh ok">¡Resuelta! El número ${PI+1} de la clave es ${p.d}.</p>`}
+ if(done){card=`<p class="cgn">¡Clave completa!</p><div class="cgd">${pAll().split("").map(c=>`<b>${c}</b>`).join("")}</div><p class="cgq" style="text-align:center">Ya descubriste todas las cifras. Ahora solo falta escribirlas en el teclado.</p><button type="button" class="cgp" id="cgf">${pAll().length===CODE_N?"Escribir la clave":"Ir al teclado"}</button>`}
+ else if(PD.has(PI)){card=`<p class="cgn">Pista ${PI+1} de ${N}</p><p class="cgq">${esc(p.q)}</p><p class="cgh ok">¡Resuelta! ${p.d.length>1?"Las cifras son":"La cifra es"} ${p.d.split("").join(" ")}.</p>`}
  else{card=`<p class="cgn">Pista ${PI+1} de ${N}</p><p class="cgq">${esc(p.q)}</p><div class="cga"><input id="cga" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tu respuesta" aria-label="Tu respuesta"><button type="button" id="cgb">Probar</button></div><p class="cgh" id="cgh"></p>`}
- $("#cg").innerHTML=`<h3>Caja de pistas</h3><p class="cgsub">${done?"Todas las pistas resueltas":"Resuelve cada pista para descubrir un número de la clave."}</p><div class="cgr" style="grid-template-columns:repeat(${N},1fr)">${slots}</div><div class="cgcard" id="cgcard">${card}</div><div class="cgf"><button type="button" class="cgl" id="cgv">← Volver al teclado</button>${PD.size?'<button type="button" class="cgl" id="cgr">Reiniciar pistas</button>':""}</div>`;
+ $("#cg").innerHTML=`<h3>Caja de pistas</h3><p class="cgsub">${done?"Todas las pistas resueltas":"Resuelve cada pista para descubrir una parte de la clave."}</p><div class="cgr" style="grid-template-columns:repeat(${N},1fr)">${slots}</div><div class="cgcard" id="cgcard">${card}</div><div class="cgf"><button type="button" class="cgl" id="cgv">← Volver al teclado</button>${PD.size?'<button type="button" class="cgl" id="cgr">Reiniciar pistas</button>':""}</div>`;
  if(focus){const i=$("#cga");if(i)i.focus()}}
 function pHint(p,n){const a=p.r[0],c=a.replace(/\s/g,"").length,u=/^\d+$/.test(a.replace(/\s/g,""))?"cifras":"letras";const l=`Empieza con «${a[0].toUpperCase()}» y tiene ${c} ${u}.`;const x=p.h?"Ayuda: "+p.h:"";return n<2?(x||"Casi… inténtalo de nuevo."):(x?x+" · ":"")+l}
 function pTry(){const i=$("#cga");if(!i)return;const v=pNorm(i.value);if(!v){i.focus();return}const p=PS[PI],h=$("#cgh");
  if(p.a.includes(v)){const at=PI;PD.add(at);pSave();sfx("ok");PTRY=0;pDraw(at);const n=PS.findIndex((_,k)=>!PD.has(k));if(n>=0)setTimeout(()=>{if(GM&&PI===at){PI=n;pDraw(null,true)}},1100);else{try{burst2()}catch(e){}}}
  else{PTRY++;sfx("err");h.className="cgh err";h.textContent=pHint(p,PTRY);const c=$("#cgcard");c.classList.remove("sh");void c.offsetWidth;c.classList.add("sh");i.select()}}
-function pTypeIn(){pKeys();if(PS.length!==CODE_N)return;CB="";cPaint();PS.forEach((p,k)=>setTimeout(()=>{if(!GM&&!$("#cd").hidden)cPress(p.d)},350+k*170))}
+function pTypeIn(){pKeys();const a=pAll();if(a.length!==CODE_N)return;CB="";cPaint();a.split("").forEach((c,k)=>setTimeout(()=>{if(!GM&&!$("#cd").hidden)cPress(c)},350+k*170))}
 $("#cgo").addEventListener("click",()=>{sfx("click");pOpen()});
 $("#cg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
  if(b.dataset.i!=null){sfx("click");PI=+b.dataset.i;PTRY=0;pDraw(null,true)}

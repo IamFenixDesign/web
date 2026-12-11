@@ -1,0 +1,22 @@
+# MINIJUEGO DE PISTAS DE LA CARTA ESPECIAL
+#
+# Cada línea es una pista y, al responderla bien, revela una parte de la clave, en orden
+# (la línea 1 es el principio de la clave y la última, el final):
+#
+#   cifras | pregunta | respuesta (varias con /) | ayuda extra (opcional)
+#
+# - "cifras" puede ser una sola cifra o varias (aquí, 2 por pista: un día o un mes).
+# - Da igual si escribe con mayúsculas o tildes.
+# - La ayuda extra aparece tras el primer error. Desde el segundo error también se le dice
+#   con qué letra/cifra empieza la respuesta y cuántas tiene.
+# - No uses el símbolo | dentro de la pregunta. Las líneas con # se ignoran.
+#
+# Clave = día de ella (21) + día mío (24) + mes de ella (12) + mes mío (06) = 21241206
+
+21 | La clave empieza con el día en que cumples años. ¿Qué día es? | 21 / veintiuno | Es un número de dos cifras, entre el 20 y el 22
+
+24 | Sigue el día en que yo cumplo años. ¿Qué día es? | 24 / veinticuatro | Es tres días después del tuyo
+
+12 | Después va el mes en que cumples años (en número). ¿Cuál es? | 12 / doce / diciembre | Es el último mes del año
+
+06 | Y termina con el mes en que yo cumplo años (en número, con dos cifras). ¿Cuál es? | 06 / 6 / seis / junio | Es el sexto mes del año

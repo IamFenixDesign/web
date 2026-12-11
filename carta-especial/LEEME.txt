@@ -2,8 +2,7 @@ CARPETA DE LA CARTA ESPECIAL
 La carta es el archivo carta.txt (si no existe, se usa el primer .txt de la carpeta).
 Separa los párrafos con una línea en blanco. Si el último párrafo empieza con "—", se muestra como firma.
 
-MINIJUEGO DE PISTAS (opcional)
-Si agregas un archivo llamado pistas.txt en esta carpeta, en la ventana de la clave aparece el boton "Juega por pistas".
-Cada pista que se resuelve revela una cifra de la clave. Mira pistas-EJEMPLO.txt: copialo, renombralo a pistas.txt y cambia las preguntas y las cifras por las tuyas.
+MINIJUEGO DE PISTAS
+El archivo pistas.txt activa el boton "Juega por pistas" en la ventana de la clave. Cada pista que se resuelve revela una parte de la clave.
+El formato esta explicado dentro del propio pistas.txt. Si lo borras, el minijuego no aparece.
 Aviso: las cifras quedan escritas en pistas.txt, asi que cualquiera que abra ese archivo en GitHub podria verlas.
-

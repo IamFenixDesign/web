@@ -7,7 +7,7 @@ Web de cumpleaños con diseño estilo Windows 11. Cada sección es una **carpeta
 | Inicio | Es el fondo de la web (no una ventana): banderines en el borde superior, cartel "Feliz cumpleaños Isa", pastel con velas, globos y confeti. El botón de la casa en la barra minimiza las ventanas y vuelve a él | |
 | Fotos | Las fotos de Isa, separadas por categorías (subcarpetas) | `fotos/` |
 | Videos | Los videos, separados por categorías (subcarpetas) | `videos/` |
-| Dedicatorias | Las dedicatorias, separadas por categorías (subcarpetas). Cada archivo `.txt` es una carta que se abre en pantalla completa, sin combinación | `dedicatorias/` |
+| Dedicatorias | Las dedicatorias, separadas por categorías (subcarpetas). Cada archivo `.txt` es una carta que se abre en pantalla completa, sin combinación; también puedes subir videos o fotos | `dedicatorias/` |
 | Carta especial | Muestra directamente el sobre; al tocarlo, la carta se abre en pantalla completa (`carta.txt`) | `carta-especial/` |
 | Audio | Canción de fondo del reproductor de Inicio | `audio/` |
 
@@ -18,7 +18,7 @@ index.html
 minijuegos.html        (la versión anterior con los minijuegos)
 fotos/          tus fotos y videos
 videos/         tus videos
-dedicatorias/   archivos .txt
+dedicatorias/   archivos .txt (y videos/fotos)
 carta-especial/ carta.txt
 audio/          cancion.mp3
 ```
@@ -93,6 +93,11 @@ Las fotos y los videos siempre se abren en pantalla completa, con la imagen ente
 
 ## Combinación de la carta especial
 Al tocar el sobre se pide una combinación de 8 números. Solo con la correcta se abre la carta; si se falla, el teclado se sacude y se puede volver a intentar. Se pide cada vez que se toca el sobre. Se puede escribir con el teclado numérico o con los botones en pantalla.
+### Minijuego de pistas (opcional)
+Debajo del teclado aparece el botón **"¿No recuerdas la clave? Juega por pistas"** cuando existe el archivo `carta-especial/pistas.txt`. Cada línea es una pista que, al responderla bien, revela una cifra de la clave (en orden, de la 1 a la 8). Al completar las 8, el botón **"Escribir la clave"** la teclea sola. El progreso se guarda en el navegador.
+
+Formato de cada línea: `cifra | pregunta | respuesta (varias con /) | ayuda extra (opcional)`. Copia `carta-especial/pistas-EJEMPLO.txt`, renómbralo a `pistas.txt` y pon tus pistas. Tras un error se muestra la ayuda extra y, desde el segundo, con qué letra empieza la respuesta y cuántas letras tiene. Si no existe `pistas.txt`, el minijuego no aparece.
+
 Nota: es un candado de la experiencia, no una protección real. El archivo `carta-especial/carta.txt` sigue siendo público en el repositorio de GitHub, así que quien lo busque ahí puede leerlo sin la combinación.
 
 ## Confeti al abrir la web

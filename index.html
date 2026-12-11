@@ -228,6 +228,40 @@ dialog video{display:block;width:100%;max-height:70vh;background:#000}
 .cdk button{height:52px;border:0;border-radius:12px;background:var(--tab);color:var(--tx);font-size:1.3rem;font-weight:600;display:grid;place-items:center;cursor:pointer}
 .cdk button:hover{background:var(--bd)}.cdk button:active{transform:scale(.96)}
 .cdk .sp{visibility:hidden}
+/* Minijuego de pistas de la carta especial */
+#cd{overflow-y:auto;grid-template-columns:minmax(0,1fr)}
+.cgo{display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:12px;background:transparent;color:var(--acc);font-size:.92rem;font-weight:600;cursor:pointer}
+.cgo:hover{background:var(--tab)}.cgo[hidden]{display:none}
+#cg{display:none;text-align:center}
+.cdc.gm{width:min(390px,100%);margin:auto}
+.cdc.gm #cdt,.cdc.gm #cmsg,.cdc.gm #cdd,.cdc.gm #cdk,.cdc.gm #cgo{display:none}
+.cdc.gm #cg{display:block}
+.cdc input{-webkit-user-select:text;user-select:text}
+#cg h3{margin:8px 0 2px;font-size:1.25rem}
+.cgsub{margin:0 0 14px;font-size:.86rem;color:var(--mu)}
+.cgr{display:grid;gap:5px;margin-bottom:14px}
+.cgs{position:relative;height:46px;padding:0;border:2px solid transparent;border-radius:10px;background:var(--tab);color:var(--mu);font-size:1.25rem;font-weight:800;display:grid;place-items:center;cursor:pointer}
+.cgs small{position:absolute;top:2px;left:4px;font-size:.55rem;font-weight:600;opacity:.7}
+.cgs.sel{border-color:var(--acc)}
+.cgs.ok{background:var(--acc);color:#fff}
+.cgs.pop{animation:cpop .4s}
+@keyframes cpop{50%{transform:scale(1.2)}}
+.cgcard{padding:14px;border-radius:14px;background:var(--tab);text-align:left}
+.cgcard.sh{animation:cshake .42s}
+.cgn{margin:0 0 6px;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.cgq{margin:0 0 12px;font-size:1rem;line-height:1.4}
+.cga{display:flex;gap:8px}
+.cga input{flex:1;min-width:0;height:42px;padding:0 12px;border:1px solid var(--bd);border-radius:10px;background:var(--pane);color:var(--tx);font:inherit;font-size:16px}
+.cga button,.cgp{height:42px;padding:0 16px;border:0;border-radius:10px;background:var(--acc);color:#fff;font-weight:700;cursor:pointer}
+.cgp{width:100%}
+.cgh{margin:10px 0 0;min-height:1.2em;font-size:.84rem;color:var(--mu)}
+.cgh.err{color:#ff5d6c}.cgh.ok{color:var(--acc);font-weight:600}
+.cgd{display:flex;justify-content:center;gap:6px;margin:6px 0 12px}
+.cgd b{display:grid;place-items:center;width:30px;height:40px;border-radius:8px;background:var(--acc);color:#fff;font-size:1.3rem}
+.cgf{display:flex;justify-content:space-between;margin-top:12px}
+.cgl{border:0;background:transparent;color:var(--mu);font-size:.82rem;cursor:pointer;padding:6px 8px;border-radius:8px}
+.cgl:hover{background:var(--tab)}
+
 /* Fotos y videos siempre en pantalla completa */
 #vw.fit{position:fixed;inset:0;margin:0;width:100vw;height:100vh;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;padding:0;overflow:hidden;background:#050410;color:#fff}
 #vw.fit::backdrop{background:#050410}
@@ -449,7 +483,7 @@ button, .fo, .di, .tab, .ti {
 </div>
 <dialog id="vw"><div class="dh"><b id="vt"></b><button id="vx" aria-label="Cerrar"></button></div><div id="vs"><button class="vn" id="vp" aria-label="Anterior" hidden></button><div id="vb"></div><button class="vn" id="vn" aria-label="Siguiente" hidden></button></div></dialog>
 <div id="lf" hidden role="dialog" aria-modal="true" aria-label="Carta especial"><button id="lx" aria-label="Cerrar la carta"></button><div class="paper on" id="lp"></div></div>
-<div id="cd" hidden role="dialog" aria-modal="true" aria-labelledby="cdt"><div class="cdc"><button class="cdx" id="cdx" aria-label="Cerrar"></button><div class="cdi" id="cdi"></div><h2 id="cdt">Carta especial</h2><p class="cdm" id="cmsg">Escribe la combinación para abrirla</p><div class="cdd" id="cdd"></div><div class="cdk" id="cdk"></div></div></div>
+<div id="cd" hidden role="dialog" aria-modal="true" aria-labelledby="cdt"><div class="cdc"><button class="cdx" id="cdx" aria-label="Cerrar"></button><div class="cdi" id="cdi"></div><h2 id="cdt">Carta especial</h2><p class="cdm" id="cmsg">Escribe la combinación para abrirla</p><div class="cdd" id="cdd"></div><div class="cdk" id="cdk"></div><button class="cgo" id="cgo" type="button" hidden>¿No recuerdas la clave? Juega por pistas</button><div id="cg"></div></div></div>
 <button id="pick" hidden></button>
 <div class="toast" id="toast"></div>
 <script>
@@ -473,7 +507,7 @@ const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain();s.buffe
 }catch(e){}}
 /* Un sonido según lo que se toca */
 document.addEventListener("click",e=>{const el=e.target.closest&&e.target.closest("button,.fo,.di,.ti,.cat,.cg,[role=slider],#cake");if(!el||el.id==="sfxb")return;
-if(el.closest("#cdk")){return}
+if(el.closest("#cdk")||el.closest("#cg")||el.id==="cgo"){return}
 if(el.id==="music-toggle"||el.classList.contains("mp-sk"))return sfx("click");
 if(el.matches(".wc button[data-a=max]"))return sfx("click");
 if(el.matches("#vx,#lx,#cdx,.cdx,.wc button,[aria-label^=Cerrar]"))return sfx("close");
@@ -536,7 +570,7 @@ const srcOf=(id,it)=>it.u||(it.f?DIR[id]+"/"+it.f.split("/").map(encodeURICompon
 /* Repositorio de GitHub: se deduce de la dirección de la web (usuario.github.io/repo) */
 const REPO=(()=>{const m=location.hostname.match(/^(.+)\.github\.io$/);if(m){const p=location.pathname.split("/")[1];return m[1]+"/"+(p||m[1]+".github.io")}return"IamFenixDesign/web"})();
 const IMG=/\.(jpe?g|jfif|png|gif|webp|avif|bmp|svg)$/i,VID=/\.(mp4|webm|mov|m4v|ogv|mkv|3gp)$/i,MED={test:n=>IMG.test(n)||VID.test(n)};
-const EXT={fotos:MED,videos:MED,dedicatorias:{test:n=>/\.txt$/i.test(n)||MED.test(n)},carta:/\.txt$/i,audio:/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|weba)$/i};
+const EXT={fotos:MED,videos:MED,dedicatorias:{test:n=>/\.txt$/i.test(n)||MED.test(n)},carta:{test:n=>/\.txt$/i.test(n)&&!/^pistas/i.test(n.slice(n.lastIndexOf("/")+1))},audio:/\.(mp3|m4a|aac|ogg|oga|opus|wav|flac|weba)$/i};
 const kindOf=n=>VID.test(n||"")?"vid":"img";
 /* ¿Es una foto o video? (en fotos/ y videos/ siempre; en dedicatorias/ solo si el archivo es imagen o video) */
 const isMed=(id,it)=>id==="fotos"||id==="videos"||(id==="dedicatorias"&&MED.test((it&&(it.f||it.u))||""));
@@ -603,7 +637,7 @@ const CODE_H=1139549616608077,CODE_N=8;let CB="",CBUSY=false;
 $("#cdi").innerHTML=ic("lock");$("#cdx").innerHTML=ic("x");$("#cdd").innerHTML="<i></i>".repeat(CODE_N);
 $("#cdk").innerHTML=[1,2,3,4,5,6,7,8,9].map(n=>`<button data-k="${n}">${n}</button>`).join("")+`<button class="sp" tabindex="-1" aria-hidden="true"></button><button data-k="0">0</button><button data-k="del" aria-label="Borrar">${ic("back")}</button>`;
 function cPaint(){[...$("#cdd").children].forEach((d,i)=>d.classList.toggle("on",i<CB.length))}
-function askCode(){CB="";CBUSY=false;$("#cmsg").textContent="Escribe la combinación para abrirla";$("#cmsg").classList.remove("err");$("#cdd").classList.remove("err");cPaint();$("#cd").hidden=false}
+function askCode(){CB="";CBUSY=false;$("#cmsg").textContent="Escribe la combinación para abrirla";$("#cmsg").classList.remove("err");$("#cdd").classList.remove("err");cPaint();pKeys();loadPistas();$("#cd").hidden=false}
 function closeCode(){$("#cd").hidden=true;const e=$("#env2");if(e)e.focus()}
 function cPress(k){if(CBUSY)return;if(k!=="del"&&CB.length<CODE_N)sfx("key",k);else if(k==="del")sfx("click");if(k==="del")CB=CB.slice(0,-1);else if(CB.length<CODE_N)CB+=k;cPaint();if(CB.length<CODE_N)return;
 if(h53("isa-carta:"+CB)===CODE_H){sfx("ok");$("#cd").hidden=true;openLetter()}
@@ -611,7 +645,37 @@ else{sfx("err");CBUSY=true;$("#cmsg").textContent="Combinación incorrecta";$("#
 setTimeout(()=>{CB="";CBUSY=false;d.classList.remove("err");$("#cmsg").classList.remove("err");$("#cmsg").textContent="Inténtalo de nuevo";cPaint()},700)}}
 $("#cdk").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)cPress(b.dataset.k)});
 $("#cdx").onclick=closeCode;$("#cd").addEventListener("click",e=>{if(e.target===$("#cd"))closeCode()});
-document.addEventListener("keydown",e=>{if($("#cd").hidden)return;if(/^\d$/.test(e.key)){e.preventDefault();cPress(e.key)}else if(e.key==="Backspace"){e.preventDefault();cPress("del")}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeCode()}},true);
+/* Minijuego de pistas: lee carta-especial/pistas.txt. Cada línea:  dígito | pregunta | respuesta (varias con /) | ayuda extra (opcional) */
+let GM=false,PS=[],PI=0,PD=new Set(),PTRY=0,PKEY="";
+const pNorm=x=>String(x).normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();
+function pParse(t){const o=[];String(t||"").replace(/^\uFEFF/,"").split(/\r?\n/).forEach(l=>{l=l.trim();if(!l||l[0]==="#")return;const p=l.split("|").map(x=>x.trim());if(p.length<3||!/^\d$/.test(p[0])||!p[1])return;const r=p[2].split("/").map(x=>x.trim()).filter(Boolean);if(!r.length)return;o.push({d:p[0],q:p[1],r,a:r.map(pNorm).filter(Boolean),h:p[3]||""})});return o.slice(0,CODE_N)}
+function pSaved(){try{const j=JSON.parse(localStorage.getItem("isa:pistas")||"null");return j&&j.k===PKEY&&Array.isArray(j.s)?new Set(j.s):new Set()}catch(e){return new Set()}}
+function pSave(){try{localStorage.setItem("isa:pistas",JSON.stringify({k:PKEY,s:[...PD]}))}catch(e){}}
+function pKeys(){GM=false;$("#cd .cdc").classList.remove("gm");$("#cgo").hidden=!PS.length}
+async function loadPistas(){const t=await readText("carta",{f:"pistas.txt"});if(t==null)return;const p=pParse(t);if(!p.length)return;PS=p;PKEY=String(h53("pistas:"+t));PD=pSaved();$("#cgo").hidden=GM;if(GM)pDraw()}
+function pOpen(){if(!PS.length)return;GM=true;PTRY=0;const n=PS.findIndex((_,i)=>!PD.has(i));PI=n<0?0:n;$("#cd .cdc").classList.add("gm");pDraw()}
+function pDraw(pop,focus){const done=PS.length>0&&PD.size>=PS.length,N=PS.length,p=PS[PI];
+ const slots=PS.map((q,i)=>`<button type="button" class="cgs${PD.has(i)?" ok":""}${i===PI&&!done?" sel":""}${pop===i?" pop":""}" data-i="${i}" aria-label="Pista ${i+1}${PD.has(i)?": número "+q.d:""}">${PD.has(i)?q.d:"?"}<small>${i+1}</small></button>`).join("");
+ let card;
+ if(done){card=`<p class="cgn">¡Clave completa!</p><div class="cgd">${PS.map(q=>`<b>${q.d}</b>`).join("")}</div><p class="cgq" style="text-align:center">Ya descubriste todas las cifras. Ahora solo falta escribirlas en el teclado.</p><button type="button" class="cgp" id="cgf">${N===CODE_N?"Escribir la clave":"Ir al teclado"}</button>`}
+ else if(PD.has(PI)){card=`<p class="cgn">Pista ${PI+1} de ${N}</p><p class="cgq">${esc(p.q)}</p><p class="cgh ok">¡Resuelta! El número ${PI+1} de la clave es ${p.d}.</p>`}
+ else{card=`<p class="cgn">Pista ${PI+1} de ${N}</p><p class="cgq">${esc(p.q)}</p><div class="cga"><input id="cga" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Tu respuesta" aria-label="Tu respuesta"><button type="button" id="cgb">Probar</button></div><p class="cgh" id="cgh"></p>`}
+ $("#cg").innerHTML=`<h3>Caja de pistas</h3><p class="cgsub">${done?"Todas las pistas resueltas":"Resuelve cada pista para descubrir un número de la clave."}</p><div class="cgr" style="grid-template-columns:repeat(${N},1fr)">${slots}</div><div class="cgcard" id="cgcard">${card}</div><div class="cgf"><button type="button" class="cgl" id="cgv">← Volver al teclado</button>${PD.size?'<button type="button" class="cgl" id="cgr">Reiniciar pistas</button>':""}</div>`;
+ if(focus){const i=$("#cga");if(i)i.focus()}}
+function pHint(p,n){const a=p.r[0],c=a.replace(/\s/g,"").length,u=/^\d+$/.test(a.replace(/\s/g,""))?"cifras":"letras";const l=`Empieza con «${a[0].toUpperCase()}» y tiene ${c} ${u}.`;const x=p.h?"Ayuda: "+p.h:"";return n<2?(x||"Casi… inténtalo de nuevo."):(x?x+" · ":"")+l}
+function pTry(){const i=$("#cga");if(!i)return;const v=pNorm(i.value);if(!v){i.focus();return}const p=PS[PI],h=$("#cgh");
+ if(p.a.includes(v)){const at=PI;PD.add(at);pSave();sfx("ok");PTRY=0;pDraw(at);const n=PS.findIndex((_,k)=>!PD.has(k));if(n>=0)setTimeout(()=>{if(GM&&PI===at){PI=n;pDraw(null,true)}},1100);else{try{burst2()}catch(e){}}}
+ else{PTRY++;sfx("err");h.className="cgh err";h.textContent=pHint(p,PTRY);const c=$("#cgcard");c.classList.remove("sh");void c.offsetWidth;c.classList.add("sh");i.select()}}
+function pTypeIn(){pKeys();if(PS.length!==CODE_N)return;CB="";cPaint();PS.forEach((p,k)=>setTimeout(()=>{if(!GM&&!$("#cd").hidden)cPress(p.d)},350+k*170))}
+$("#cgo").addEventListener("click",()=>{sfx("click");pOpen()});
+$("#cg").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.i!=null){sfx("click");PI=+b.dataset.i;PTRY=0;pDraw(null,true)}
+ else if(b.id==="cgb")pTry();
+ else if(b.id==="cgv"){sfx("click");pKeys()}
+ else if(b.id==="cgf")pTypeIn();
+ else if(b.id==="cgr"){sfx("click");PD.clear();pSave();PI=0;PTRY=0;pDraw()}});
+$("#cg").addEventListener("keydown",e=>{if(e.key==="Enter"&&e.target.id==="cga"){e.preventDefault();pTry()}});
+document.addEventListener("keydown",e=>{if($("#cd").hidden)return;if(GM){if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeCode()}return}if(/^\d$/.test(e.key)){e.preventDefault();cPress(e.key)}else if(e.key==="Backspace"){e.preventDefault();cPress("del")}else if(e.key==="Escape"){e.preventDefault();e.stopPropagation();closeCode()}},true);
 function closeLetter(){$("#lf").hidden=true;const e=$("#env2");if(e)e.focus()}
 $("#lx").innerHTML=ic("x");$("#lx").onclick=closeLetter;addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#lf").hidden)closeLetter()});
 const CAT={};

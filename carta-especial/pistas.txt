@@ -13,10 +13,10 @@
 #
 # Clave = día de ella (21) + día mío (24) + mes de ella (12) + mes mío (06) = 21241206
 
-21 | La clave empieza con el día en que cumples años. ¿Qué día es? | 21 / veintiuno | Es un número de dos cifras, entre el 20 y el 22
+21 | Soy un número de dos cifras y, si me multiplicas por 4, llegas a 84. Además, soy el día del mes en que empezó tu historia. ¿Quién soy? | 21 / veintiuno | Es el primer día del verano en Argentina
 
-24 | Sigue el día en que yo cumplo años. ¿Qué día es? | 24 / veinticuatro | Es tres días después del tuyo
+24 | Soy el doble del mes en que naciste. Y también soy el día en que nací yo. ¿Quién soy? | 24 / veinticuatro | Primero averigua el mes en que naciste (mira la pista 3) y multiplícalo por 2
 
-12 | Después va el mes en que cumples años (en número). ¿Cuál es? | 12 / doce / diciembre | Es el último mes del año
+12 | Si al día de tu cumpleaños le restas 9, me encuentras. Soy el mes en que naciste (dilo en número). ¿Quién soy? | 12 / doce / diciembre | Es el mes de la Navidad
 
-06 | Y termina con el mes en que yo cumplo años (en número, con dos cifras). ¿Cuál es? | 06 / 6 / seis / junio | Es el sexto mes del año
+06 | Soy la mitad del mes en que naciste y, a la vez, el mes en que nací yo. Escríbeme con dos cifras. ¿Quién soy? | 06 / 6 / seis / junio | Es el mes en que empieza el invierno en Argentina

@@ -12,11 +12,12 @@
 # - No uses el símbolo | dentro de la pregunta. Las líneas con # se ignoran.
 #
 # Clave = día de ella (21) + día mío (24) + mes de ella (12) + mes mío (06) = 21241206
+# Las respuestas son las propias cifras, pero hay que deducirlas con lógica y cuentas.
 
-21 | Soy un número de dos cifras y, si me multiplicas por 4, llegas a 84. Además, soy el día del mes en que empezó tu historia. ¿Quién soy? | 21 / veintiuno | Es el primer día del verano en Argentina
+21 | Tengo dos cifras. Mis cifras suman 3 y soy múltiplo de 7, pero no soy ni el 12 ni el 30. ¿Qué número soy? | 21 / veintiuno | Recita la tabla del 7: 7, 14, ... Y fíjate: soy el día del mes en que naciste
 
-24 | Soy el doble del mes en que naciste. Y también soy el día en que nací yo. ¿Quién soy? | 24 / veinticuatro | Primero averigua el mes en que naciste (mira la pista 3) y multiplícalo por 2
+24 | Tengo dos cifras. Mi segunda cifra es el doble de la primera, mis cifras suman 6 y soy múltiplo de 8. Si me restas el número de la primera pista, te quedan 3. ¿Qué número soy? | 24 / veinticuatro | Si la segunda cifra es el doble de la primera, solo hay cuatro posibilidades: 12, 24, 36 y 48. Piensa cuál suma 6
 
-12 | Si al día de tu cumpleaños le restas 9, me encuentras. Soy el mes en que naciste (dilo en número). ¿Quién soy? | 12 / doce / diciembre | Es el mes de la Navidad
+12 | Si me escribes al revés, te da el número de la primera pista. Soy un mes del año: dime quién soy en número. | 12 / doce / diciembre | Los días 24 y 25 de este mes hay cena en familia
 
-06 | Soy la mitad del mes en que naciste y, a la vez, el mes en que nací yo. Escríbeme con dos cifras. ¿Quién soy? | 06 / 6 / seis / junio | Es el mes en que empieza el invierno en Argentina
+06 | Soy el primer número perfecto: si sumas todos mis divisores (sin contarme a mí), te da exactamente lo que soy. Escríbeme con dos cifras. | 06 / 6 / seis / junio | Mis divisores son 1, 2 y 3. Y sí, también soy un mes del año

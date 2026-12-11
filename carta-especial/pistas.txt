@@ -1,3 +1,6 @@
+
+Pistas
+ · TXT
 # MINIJUEGO DE PISTAS DE LA CARTA ESPECIAL
 #
 # Cada línea es una pista y, al responderla bien, revela una parte de la clave, en orden
@@ -12,12 +15,12 @@
 # - No uses el símbolo | dentro de la pregunta. Las líneas con # se ignoran.
 #
 # Clave = día de ella (21) + día mío (24) + mes de ella (12) + mes mío (06) = 21241206
-# Las respuestas son las propias cifras, pero hay que deducirlas con lógica y cuentas.
-
-21 | Tengo dos cifras. Mis cifras suman 3 y soy múltiplo de 7, pero no soy ni el 12 ni el 30. ¿Qué número soy? | 21 / veintiuno | Recita la tabla del 7: 7, 14, ... Y fíjate: soy el día del mes en que naciste
-
-24 | Tengo dos cifras. Mi segunda cifra es el doble de la primera, mis cifras suman 6 y soy múltiplo de 8. Si me restas el número de la primera pista, te quedan 3. ¿Qué número soy? | 24 / veinticuatro | Si la segunda cifra es el doble de la primera, solo hay cuatro posibilidades: 12, 24, 36 y 48. Piensa cuál suma 6
-
-12 | Si me escribes al revés, te da el número de la primera pista. Soy un mes del año: dime quién soy en número. | 12 / doce / diciembre | Los días 24 y 25 de este mes hay cena en familia
-
-06 | Soy el primer número perfecto: si sumas todos mis divisores (sin contarme a mí), te da exactamente lo que soy. Escríbeme con dos cifras. | 06 / 6 / seis / junio | Mis divisores son 1, 2 y 3. Y sí, también soy un mes del año
+# Las respuestas son las propias cifras; las pistas no mencionan cumpleaños: hay que deducirlas con el calendario y un poco de lógica.
+ 
+21 | Cada año, el verano empieza en Argentina en el día del mes que soy yo. Tengo dos cifras y suman 3. ¿Qué día soy? | 21 / veintiuno | Es una fecha entre el 20 y el 22 de diciembre
+ 
+24 | Soy la víspera de Navidad y, en junio, también el día de San Juan. ¿Qué día soy? | 24 / veinticuatro | La Navidad es el 25. ¿Qué día es el anterior?
+ 
+12 | Soy el mes del pan dulce y del brindis a medianoche. Si me escribes al revés, obtienes el número de la primera pista. Dime quién soy, en número. | 12 / doce / diciembre | Es el último mes del año
+ 
+06 | Soy el mes en que llega el invierno a Argentina y, además, la mitad del número de la pista anterior. Escríbeme con dos cifras. | 06 / 6 / seis / junio | Divide entre 2 el resultado de la pista 3

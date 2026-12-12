@@ -224,8 +224,8 @@ dialog video{display:block;width:100%;max-height:70vh;background:#000}
 .vn:hover{background:rgba(0,0,0,.75)}.vn[hidden]{display:none}
 #vp{left:10px}#vn{right:10px}
 /* Combinación para abrir la carta */
-#cd{position:fixed;inset:0;z-index:75;display:grid;place-items:center;padding:16px;background:rgba(10,8,30,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:vsl .25s ease}
-#cd[hidden]{display:none}
+#cd,#crd{position:fixed;inset:0;z-index:75;display:grid;place-items:center;padding:16px;background:rgba(10,8,30,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:vsl .25s ease}
+#cd[hidden],#crd[hidden]{display:none}
 .cdc{position:relative;width:min(330px,100%);padding:26px 20px 20px;text-align:center;background:var(--pane);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh);-webkit-user-select:none;user-select:none}
 .cdc h2{margin:6px 0 2px;font-size:1.25rem}
 .cdm{margin:0 0 16px;font-size:.88rem;color:var(--mu);min-height:1.3em}
@@ -244,7 +244,7 @@ dialog video{display:block;width:100%;max-height:70vh;background:#000}
 .cdk button:hover{background:var(--bd)}.cdk button:active{transform:scale(.96)}
 .cdk .sp{visibility:hidden}
 /* Minijuego de pistas de la carta especial */
-#cd{overflow-y:auto;grid-template-columns:minmax(0,1fr)}
+#cd,#crd{overflow-y:auto;grid-template-columns:minmax(0,1fr)}
 .cgo{display:block;width:100%;margin-top:14px;padding:11px;border:0;border-radius:12px;background:transparent;color:var(--acc);font-size:.92rem;font-weight:600;cursor:pointer}
 .cgo:hover{background:var(--tab)}.cgo[hidden]{display:none}
 #cg{display:none;text-align:center}
@@ -450,6 +450,49 @@ button, .fo, .di, .tab, .ti {
   .tk { flex: 0 0 auto; }
 }
 
+
+/* Ventanas bajas en escritorio (zoom 110-150 %, barra lateral y de marcadores de Opera...): el inicio se compacta para que quepa todo, incluido el reproductor */
+@media (min-width:761px) and (max-height:620px){
+ .homei{padding-top:40px;padding-bottom:6px}
+ h1{margin-top:6px;font-size:clamp(1.6rem,4.2vw,2.5rem)}
+ h1 b{font-size:clamp(3rem,10vw,5rem)}
+ .sub{margin-top:6px;font-size:.95rem}
+ .cdn{margin-top:10px}.cdl{margin-bottom:5px}
+ .cdc2{min-width:56px;padding:6px 8px 5px}.cdc2 b{font-size:1.35rem}
+ #cake{width:min(100%,190px)}
+ .hero{padding-bottom:4px}
+ .music-card{margin-top:8px;margin-bottom:2px}
+}
+@media (min-width:761px) and (max-height:440px){
+ .homei{padding-top:36px}
+ h1{font-size:clamp(1.3rem,3.4vw,2rem)}
+ h1 b{font-size:clamp(2.4rem,8vw,3.8rem)}
+ .sub{display:none}
+ .cdn{margin-top:6px}.cdl{font-size:.68rem;margin-bottom:3px}
+ .cdc2{min-width:48px;padding:4px 6px 3px;border-radius:10px}.cdc2 b{font-size:1.1rem}.cdc2 span{font-size:.58rem}
+ .cdr{gap:6px}
+ #cake{width:min(100%,140px)}
+ .wish{margin-top:2px;font-size:.78rem}
+ .music-card{margin-top:4px;padding:6px 12px 6px 6px}
+ .music-toggle{width:38px;height:38px}
+}
+@media (min-width:761px) and (max-height:370px){
+ .homei{padding-top:34px}
+ h1{margin-top:2px;font-size:1.15rem}
+ h1 b{font-size:2.2rem}
+ .cdl{display:none}
+ #cake{width:min(100%,110px)}
+ .wish{display:none}
+}
+
+/* Créditos */
+.cdc.cr{width:min(400px,100%);padding:30px 24px 26px}
+.cr{margin:auto}
+.cr .hr{display:inline-grid;place-items:center;width:84px;height:84px;border-radius:50%;background:linear-gradient(135deg,#ff5fa2,#7c5cff);color:#fff;box-shadow:0 12px 30px rgba(124,92,255,.35);animation:crb 1.6s ease-in-out infinite}
+.cr .hr .ic{width:40px;height:40px;fill:currentColor}
+@keyframes crb{50%{transform:scale(1.08)}}
+.cr h2{margin:20px 0 10px;font-size:1.8rem}
+.cr p{margin:0;font-size:1.2rem;line-height:1.55;text-wrap:balance}
 </style>
 </head>
 <body>
@@ -499,6 +542,7 @@ button, .fo, .di, .tab, .ti {
 </div>
 <dialog id="vw"><div class="dh"><b id="vt"></b><button id="vx" aria-label="Cerrar"></button></div><div id="vs"><button class="vn" id="vp" aria-label="Anterior" hidden></button><div id="vb"></div><button class="vn" id="vn" aria-label="Siguiente" hidden></button></div></dialog>
 <div id="lf" hidden role="dialog" aria-modal="true" aria-label="Carta especial"><button id="lx" aria-label="Cerrar la carta"></button><div class="paper on" id="lp"></div></div>
+<div id="crd" hidden role="dialog" aria-modal="true" aria-labelledby="crt"><div class="cdc cr"><button class="cdx" id="crx" type="button" aria-label="Cerrar"></button><span class="hr" id="cr-h"></span><h2 id="crt">Créditos</h2><p>Gracias a todos los que participaron en este proyecto y en este regalo para Isa.</p></div></div>
 <div id="cd" hidden role="dialog" aria-modal="true" aria-labelledby="cdt"><div class="cdc"><button class="cdx" id="cdx" aria-label="Cerrar"></button><div class="cdi" id="cdi"></div><h2 id="cdt">Carta especial</h2><p class="cdm" id="cmsg">Escribe la combinación para abrirla</p><div class="cdd" id="cdd"></div><div class="cdk" id="cdk"></div><button class="cgo" id="cgo" type="button" hidden>¿Necesitas ayuda?</button><div id="cg"></div></div></div>
 <button id="pick" hidden></button>
 <div class="volpop" id="volpop" role="dialog" aria-label="Volumen" hidden>
@@ -550,7 +594,7 @@ const isC=id=>isM(id)||id==="dedicatorias";
 /* El contenido sale solo de los archivos de cada carpeta: no hay textos ni fotos de ejemplo dentro de la web */
 const DEF={fotos:[],videos:[],dedicatorias:[],carta:[]};
 /* ===== Interfaz ===== */
-$("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="${n}" aria-label="${n}">${ic(i)}</button>`).join("")+`<div class="tray">${ic("wifi")}<div id="clk"></div></div>`;
+$("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="${n}" aria-label="${n}">${ic(i)}</button>`).join("")+`<button class="ti" id="crb" type="button" title="Créditos" aria-label="Créditos" aria-haspopup="dialog">${ic("heart")}</button><div class="tray">${ic("wifi")}<div id="clk"></div></div>`;
 $("#vx").innerHTML=ic("x");
 const C=["#ff5fa2","#ffd23f","#7c5cff","#2ec4ff","#3ddc97","#ff8a3d"];
 const bunt=()=>{$("#bun").innerHTML=Array.from({length:Math.ceil(innerWidth/50)},(_,k)=>`<i style="background:${C[k%6]}"></i>`).join("")};bunt();addEventListener("resize",bunt);
@@ -665,6 +709,12 @@ if(h53("isa-carta:"+CB)===CODE_H){sfx("ok");$("#cd").hidden=true;openLetter()}
 else{sfx("err");CBUSY=true;$("#cmsg").textContent="Combinación incorrecta";$("#cmsg").classList.add("err");const d=$("#cdd");d.classList.remove("err");void d.offsetWidth;d.classList.add("err");
 setTimeout(()=>{CB="";CBUSY=false;d.classList.remove("err");$("#cmsg").classList.remove("err");$("#cmsg").textContent="Inténtalo de nuevo";cPaint()},700)}}
 $("#cdk").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)cPress(b.dataset.k)});
+$("#cr-h").innerHTML=ic("heart");$("#crx").innerHTML=ic("x");
+function openCred(){$("#crd").hidden=false;$("#crx").focus()}
+function closeCred(){$("#crd").hidden=true;$("#crb").focus()}
+$("#crb").onclick=openCred;$("#crx").onclick=closeCred;
+$("#crd").addEventListener("click",e=>{if(e.target===$("#crd"))closeCred()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#crd").hidden)closeCred()});
 $("#cdx").onclick=closeCode;$("#cd").addEventListener("click",e=>{if(e.target===$("#cd"))closeCode()});
 /* Minijuego de pistas: lee carta-especial/pistas.txt. Cada línea:  dígito | pregunta | respuesta (varias con /) | ayuda extra (opcional) */
 let GM=false,PS=[],PI=0,PD=new Set(),PTRY=0,PKEY="";

@@ -503,6 +503,11 @@ button, .fo, .di, .tab, .ti {
 @keyframes crb{50%{transform:scale(1.08)}}
 .cr h2{margin:20px 0 10px;font-size:1.8rem}
 .cr p{margin:0;font-size:1.2rem;line-height:1.55;text-wrap:balance}
+
+/* Sin selección de texto ni menú del botón derecho (solo se puede escribir en los campos de texto) */
+*{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+img,video,svg{-webkit-user-drag:none}
 </style>
 </head>
 <body>
@@ -562,6 +567,10 @@ button, .fo, .di, .tab, .ti {
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
+/* Sin menú contextual, selección ni arrastre. Ojo: solo evita el uso casual; no es una protección real de las fotos y videos. */
+document.addEventListener("contextmenu",e=>e.preventDefault());
+document.addEventListener("selectstart",e=>{if(!(e.target&&e.target.closest&&e.target.closest("input,textarea")))e.preventDefault()});
+document.addEventListener("dragstart",e=>e.preventDefault());
 /* ===== Efectos de sonido (sintetizados, sin archivos) ===== */
 let SFX_ON=true,ACX=null,VOLM=1,MUTED=false;try{SFX_ON=localStorage.getItem("isa:sfx")!=="0"}catch(e){}
 try{const j=JSON.parse(localStorage.getItem("isa:vol")||"null");if(j){const v=+j.v;if(isFinite(v))VOLM=Math.min(1,Math.max(0,v));MUTED=!!j.m}}catch(e){}
@@ -791,7 +800,7 @@ const tk=++VTK;
 if(med&&u){await new Promise(r=>{const k=kindOf(it.f||it.u)==="vid",m=k?document.createElement("video"):new Image();m[k?"onloadedmetadata":"onload"]=r;m.onerror=r;if(k)m.preload="metadata";m.src=u;setTimeout(r,2500)});if(tk!==VTK)return}
 $("#vw").classList.toggle("fit",med);
 $("#vt").textContent=med&&id!=="dedicatorias"?"":it.n;b.innerHTML="";b.classList.remove("vsl","vsr");if(dir){void b.offsetWidth;b.classList.add(dir>0?"vsl":"vsr")}
-if(med){if(kindOf(it.f||it.u)==="vid")b.innerHTML=u?`<video src="${esc(u)}" controls playsinline></video>`:`<p class="mu">Este video aún no está disponible.</p>`;else b.innerHTML=u?`<img src="${esc(u)}" alt="">`:`<p class="mu">Esta foto aún no está disponible.</p>`}
+if(med){if(kindOf(it.f||it.u)==="vid")b.innerHTML=u?`<video src="${esc(u)}" controls controlsList="nodownload" disablePictureInPicture playsinline></video>`:`<p class="mu">Este video aún no está disponible.</p>`;else b.innerHTML=u?`<img src="${esc(u)}" alt="">`:`<p class="mu">Esta foto aún no está disponible.</p>`}
 else{let t=it.t;if(t==null&&u){t=await readText(id,it);if(t==null)t=""}
 const P=String(t||"").split(/\n\s*\n/).map(x=>x.trim()).filter(Boolean),sg=x=>x.startsWith("—");
 if(id==="dedicatorias")b.innerHTML=`<article class="note card">${ic("heart")}<h3>${esc(it.n)}</h3>${P.map(p=>sg(p)?`<div class="sig">${esc(p.replace(/^—\s*/,""))}</div>`:`<p>${esc(p)}</p>`).join("")}</article>`;

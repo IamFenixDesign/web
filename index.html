@@ -123,6 +123,21 @@ h1 b{display:block;font-size:clamp(4rem,15vw,8rem);line-height:.95;background:li
 .eqb i:nth-child(2){animation-delay:.2s}.eqb i:nth-child(3){animation-delay:.4s}
 @keyframes eqb{0%,100%{height:3px}50%{height:13px}}
 .site-audio{display:none}
+/* Volumen: panel con deslizador y silencio (barra de tareas y reproductor) */
+.music-card{width:min(372px,calc(100% - 24px))}
+#vbtn .ic,.vp-mute .ic,.sfxb .ic{fill:none}
+.volpop{position:fixed;z-index:80;width:236px;padding:12px;border-radius:16px;background:rgba(18,14,40,.95);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 44px rgba(0,0,0,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;animation:mmUp .16s ease}
+.volpop[hidden]{display:none}
+.vp-row{display:flex;align-items:center;gap:10px}
+.vp-mute{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0;border:0;border-radius:50%;background:rgba(255,255,255,.16);color:#fff;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.vp-mute:hover{background:rgba(255,255,255,.28)}
+.vp-mute .ic{width:18px;height:18px}
+.vp-range{flex:1;min-width:0;height:24px;margin:0;background:transparent;accent-color:#ff8fc7;cursor:pointer}
+.vp-pct{flex:none;width:2.6em;text-align:right;font-size:.8rem;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.8)}
+.vp-lbl{flex:1;font-size:.88rem}
+.vp-fx{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.16);font-size:.85rem;cursor:pointer}
+.vp-fx input{width:16px;height:16px;margin:0;accent-color:#ff8fc7}
+
 /* videos */
 .vg{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
 .vc{display:block;padding:10px;text-align:left;border:1px solid var(--bd);border-radius:10px;background:var(--card);transition:transform .15s}
@@ -472,6 +487,7 @@ button, .fo, .di, .tab, .ti {
   <button class="mp-sk" id="music-prev" type="button" aria-label="Canción anterior" hidden></button>
   <button class="mp-sk" id="music-next" type="button" aria-label="Canción siguiente" hidden></button>
   <button class="mp-sk" id="music-list" type="button" aria-label="Elegir canción" aria-haspopup="listbox" hidden></button>
+  <button class="mp-sk" id="vbtn" type="button" aria-label="Volumen" aria-haspopup="dialog" title="Volumen"></button>
   <div class="music-menu" id="music-menu" role="listbox" aria-label="Elegir canción" hidden></div>
   <audio id="site-audio" preload="metadata"></audio>
 </div>
@@ -485,14 +501,19 @@ button, .fo, .di, .tab, .ti {
 <div id="lf" hidden role="dialog" aria-modal="true" aria-label="Carta especial"><button id="lx" aria-label="Cerrar la carta"></button><div class="paper on" id="lp"></div></div>
 <div id="cd" hidden role="dialog" aria-modal="true" aria-labelledby="cdt"><div class="cdc"><button class="cdx" id="cdx" aria-label="Cerrar"></button><div class="cdi" id="cdi"></div><h2 id="cdt">Carta especial</h2><p class="cdm" id="cmsg">Escribe la combinación para abrirla</p><div class="cdd" id="cdd"></div><div class="cdk" id="cdk"></div><button class="cgo" id="cgo" type="button" hidden>¿Necesitas ayuda?</button><div id="cg"></div></div></div>
 <button id="pick" hidden></button>
+<div class="volpop" id="volpop" role="dialog" aria-label="Volumen" hidden>
+<div class="vp-row"><button class="vp-mute" id="vp-mute" type="button" aria-label="Silenciar"></button><input class="vp-range" id="vp-range" type="range" min="0" max="100" step="1" aria-label="Volumen de la música"><span class="vp-pct" id="vp-pct">100</span><span class="vp-lbl" id="vp-lbl" hidden>Silenciar / activar sonido</span></div>
+<label class="vp-fx"><input type="checkbox" id="vp-fx"><span>Efectos de sonido</span></label>
+</div>
 <div class="toast" id="toast"></div>
 <script>
 const $=s=>document.querySelector(s);
 /* ===== Efectos de sonido (sintetizados, sin archivos) ===== */
-let SFX_ON=true,ACX=null;try{SFX_ON=localStorage.getItem("isa:sfx")!=="0"}catch(e){}
-function sfx(t,n){if(!SFX_ON)return;try{
+let SFX_ON=true,ACX=null,VOLM=1,MUTED=false;try{SFX_ON=localStorage.getItem("isa:sfx")!=="0"}catch(e){}
+try{const j=JSON.parse(localStorage.getItem("isa:vol")||"null");if(j){const v=+j.v;if(isFinite(v))VOLM=Math.min(1,Math.max(0,v));MUTED=!!j.m}}catch(e){}
+function sfx(t,n){if(!SFX_ON||MUTED||VOLM<=0)return;try{
 const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;if(!ACX)ACX=new AC();if(ACX.state==="suspended")ACX.resume();
-const a=ACX,T0=a.currentTime,out=a.createGain();out.gain.value=.5;out.connect(a.destination);
+const a=ACX,T0=a.currentTime,out=a.createGain();out.gain.value=.5*VOLM;out.connect(a.destination);
 const tone=(f,t0,d,o={})=>{const os=a.createOscillator(),g=a.createGain(),v=o.v||.18;os.type=o.w||"sine";os.frequency.setValueAtTime(f,T0+t0);if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,T0+t0+d);
 g.gain.setValueAtTime(0.0001,T0+t0);g.gain.exponentialRampToValueAtTime(v,T0+t0+.008);g.gain.exponentialRampToValueAtTime(0.0001,T0+t0+d);os.connect(g);g.connect(out);os.start(T0+t0);os.stop(T0+t0+d+.03)};
 if(t==="click")tone(720,0,.07,{to:420,w:"triangle"});
@@ -529,7 +550,7 @@ const isC=id=>isM(id)||id==="dedicatorias";
 /* El contenido sale solo de los archivos de cada carpeta: no hay textos ni fotos de ejemplo dentro de la web */
 const DEF={fotos:[],videos:[],dedicatorias:[],carta:[]};
 /* ===== Interfaz ===== */
-$("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="${n}" aria-label="${n}">${ic(i)}</button>`).join("")+`<div class="tray">${ic("wifi")}<button class="sfxb${SFX_ON?"":" off"}" id="sfxb" type="button" aria-label="Efectos de sonido" title="Efectos de sonido">${ic("vol")}</button><div id="clk"></div></div>`;
+$("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="${n}" aria-label="${n}">${ic(i)}</button>`).join("")+`<div class="tray">${ic("wifi")}<div id="clk"></div></div>`;
 $("#vx").innerHTML=ic("x");
 const C=["#ff5fa2","#ffd23f","#7c5cff","#2ec4ff","#3ddc97","#ff8a3d"];
 const bunt=()=>{$("#bun").innerHTML=Array.from({length:Math.ceil(innerWidth/50)},(_,k)=>`<i style="background:${C[k%6]}"></i>`).join("")};bunt();addEventListener("resize",bunt);
@@ -754,7 +775,6 @@ function cuenta(){
  box.innerHTML=`<p class="cdl">Faltan para el 21 de diciembre</p><div class="cdr">${v.map((x,i)=>`<div class="cdc2"><b>${i?z(x):x}</b><span>${L[i]}</span></div>`).join("")}</div>`;
 }
 cuenta();setInterval(cuenta,1000);
-$("#sfxb").onclick=()=>{SFX_ON=!SFX_ON;try{localStorage.setItem("isa:sfx",SFX_ON?"1":"0")}catch(e){}$("#sfxb").classList.toggle("off",!SFX_ON);if(SFX_ON)sfx("click")};
 /* Música: usa cualquier archivo de audio de la carpeta audio. Mouse: pasar por el botón abre la lista. Táctil: mantener el dedo sobre el botón y deslizar a una canción. */
 I.mplay='<path d="M8 5.5v13a1 1 0 0 0 1.5.9l10.5-6.5a1 1 0 0 0 0-1.7L9.5 4.6A1 1 0 0 0 8 5.5z"/>';
 I.mpause='<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
@@ -762,6 +782,30 @@ I.mprev='<rect x="5" y="5" width="2.4" height="14" rx="1"/><path d="M19 6.2v11.6
 I.mnext='<rect x="16.6" y="5" width="2.4" height="14" rx="1"/><path d="M5 6.2v11.6a1 1 0 0 0 1.6.8l8-5.8a1 1 0 0 0 0-1.6l-8-5.8A1 1 0 0 0 5 6.2z"/>';
 I.mlist='<path d="M5 7h14M5 12h14M5 17h9"/>';
 const AUD=$("#site-audio"),mBtn=$("#music-toggle"),mMenu=$("#music-menu"),mCard=$("#music-card"),mPrev=$("#music-prev"),mNext=$("#music-next"),mList=$("#music-list"),mBar=$("#mp-bar");
+/* ===== Volumen y silencio (música y efectos) ===== */
+I.vmute='<path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M17 9.5l4 5M21 9.5l-4 5"/>';
+I.vlow='<path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/>';
+I.vhigh='<path d="M4 9.5v5h4l5 4v-13l-5 4z"/><path d="M16.5 9a4 4 0 0 1 0 6"/><path d="M19 6a8 8 0 0 1 0 12"/>';
+const VOL_OK=(()=>{try{const a=document.createElement("audio");a.volume=.5;return a.volume===.5}catch(e){return false}})();
+let VBTN=null;
+function volSave(){try{localStorage.setItem("isa:vol",JSON.stringify({v:VOLM,m:MUTED}))}catch(e){}}
+function volApply(){
+ try{AUD.muted=MUTED;if(VOL_OK)AUD.volume=VOLM}catch(e){}
+ const off=MUTED||VOLM<=0,pct=off?0:Math.round(VOLM*100),k=off?"vmute":VOLM<.5?"vlow":"vhigh",lbl=off?"Activar sonido":"Silenciar";
+ {const b=$("#vbtn");b.innerHTML=ic(k);b.title=off?"Volumen (silenciado)":"Volumen: "+pct+"%"}
+ const m=$("#vp-mute");m.innerHTML=ic(k);m.setAttribute("aria-label",lbl);m.title=lbl;
+ $("#vp-range").hidden=!VOL_OK;$("#vp-pct").hidden=!VOL_OK;$("#vp-lbl").hidden=VOL_OK;
+ $("#vp-range").value=pct;$("#vp-pct").textContent=pct+"%";$("#vp-fx").checked=SFX_ON}
+function closeVol(){$("#volpop").hidden=true;VBTN=null}
+function openVol(btn){const p=$("#volpop");if(!p.hidden&&VBTN===btn){closeVol();return}
+ VBTN=btn;volApply();p.hidden=false;const r=btn.getBoundingClientRect(),w=p.offsetWidth,vw=document.documentElement.clientWidth,vh=document.documentElement.clientHeight;
+ p.style.left=Math.min(vw-w-10,Math.max(10,r.left+r.width/2-w/2))+"px";p.style.bottom=(vh-r.top+10)+"px"}
+$("#vbtn").addEventListener("click",()=>openVol($("#vbtn")));
+$("#vp-mute").onclick=()=>{if(MUTED||VOLM<=0){MUTED=false;if(VOLM<=0)VOLM=.5}else MUTED=true;volSave();volApply();sfx("click")};
+$("#vp-range").addEventListener("input",e=>{VOLM=+e.target.value/100;if(VOLM>0)MUTED=false;volSave();volApply()});
+$("#vp-fx").addEventListener("change",e=>{SFX_ON=e.target.checked;try{localStorage.setItem("isa:sfx",SFX_ON?"1":"0")}catch(err){}if(SFX_ON)sfx("click")});
+document.addEventListener("pointerdown",e=>{if(!$("#volpop").hidden&&!e.target.closest("#volpop,#vbtn"))closeVol()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#volpop").hidden)closeVol()});
 let MT=[],MI=-1,MLOAD=null,MURL=null,mDrag=false,mMsgUntil=0;
 mPrev.innerHTML=ic("mprev");mNext.innerHTML=ic("mnext");mList.innerHTML=ic("mlist");
 const audName=n=>n.replace(/\.[^.]+$/,"").replace(/_+/g," ").replace(/\s+/g," ").trim()||n;
@@ -793,6 +837,7 @@ async function toggleMusic(){if(!MT.length)return;if(mPlaying())AUD.pause();else
 ["play","playing","pause","ended","emptied"].forEach(k=>AUD.addEventListener(k,paintMusic));
 ["timeupdate","loadedmetadata","durationchange","seeked"].forEach(k=>AUD.addEventListener(k,paintProgress));
 AUD.addEventListener("ended",()=>{if(MT.length>1)playTrack((MI+1)%MT.length)});
+volApply();
 AUD.addEventListener("error",()=>{if(AUD.src){mSub("No se puede reproducir");MLOAD=null}});
 mBtn.addEventListener("click",toggleMusic);
 /* anterior / siguiente (solo con varias canciones) */

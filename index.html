@@ -95,24 +95,43 @@ h1 b{display:block;font-size:clamp(4rem,15vw,8rem);line-height:.95;background:li
 .w .bx{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:var(--acc);color:#fff;font-size:22px;flex:none}
 .w b{display:block}.w small{color:var(--mu)}
 /* minireproductor de música en el inicio: pasa el mouse (o mantén el dedo y desliza) por el botón para elegir la canción */
-.music-card{position:relative;z-index:5;display:flex;align-items:center;gap:10px;width:min(340px,calc(100% - 24px));margin:20px auto 6px;padding:8px 14px 8px 8px;border-radius:99px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 12px 30px rgba(0,0,0,.26);color:#fff}
-.mp-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:3px}
-.mp-main>b{font-size:.88rem;font-weight:600;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 8px rgba(0,0,0,.3)}
-.mp-bar{position:relative;height:16px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;outline:0}
-.mp-bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:4px;background:rgba(255,255,255,.28)}
-.mp-bar i{position:absolute;left:0;top:6px;height:4px;width:0;border-radius:4px;background:linear-gradient(90deg,#ff8fc7,#b79bff);transition:width .25s linear}
+.music-card{--h:330;position:relative;z-index:5;display:flex;align-items:center;gap:16px;width:min(430px,calc(100% - 24px));margin:20px auto 6px;padding:14px 18px 14px 14px;border-radius:30px;background:linear-gradient(155deg,hsl(var(--h) 85% 72% / .30),rgba(255,255,255,.07) 70%);border:1px solid rgba(255,255,255,.34);backdrop-filter:blur(18px) saturate(1.3);-webkit-backdrop-filter:blur(18px) saturate(1.3);box-shadow:0 18px 44px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.3);color:#fff;transition:background .6s}
+.mp-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mp-row1{display:flex;align-items:center;gap:4px;min-height:30px}
+.mp-st{font-size:.66rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.78);white-space:nowrap}
+.mp-cnt{font-size:.66rem;font-weight:700;letter-spacing:.06em;color:rgba(255,255,255,.6);white-space:nowrap}.mp-cnt:not(:empty)::before{content:"·";margin:0 5px}
+.mp-row1 .eqb{display:none;margin-left:6px}.mp-row1 .eqb i{background:hsl(var(--h) 100% 80%)}.music-card.playing .mp-row1 .eqb{display:inline-flex}
+.mp-sp{flex:1}
+.mp-seek{display:flex;align-items:center;gap:8px}
+.mp-t{flex:none;min-width:2.5em;font-size:.7rem;font-variant-numeric:tabular-nums;color:rgba(255,255,255,.82)}
+.mp-t:last-child{text-align:right}
+.mp-main>b{font-size:1.02rem;font-weight:700;line-height:1.25;letter-spacing:.005em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 10px rgba(0,0,0,.35)}
+.mp-bar{position:relative;flex:1;min-width:0;height:16px;cursor:pointer;touch-action:none;-webkit-user-select:none;user-select:none;outline:0}
+.mp-bar::before{content:"";position:absolute;left:0;right:0;top:6px;height:4px;border-radius:4px;background:rgba(255,255,255,.26);transition:top .15s,height .15s}
+.mp-bar:hover::before,.mp-bar:hover i,.mp-bar.drag::before,.mp-bar.drag i,.mp-bar:focus-visible::before,.mp-bar:focus-visible i{top:5px;height:6px}
+.mp-bar i{position:absolute;left:0;top:6px;height:4px;width:0;border-radius:4px;background:linear-gradient(90deg,hsl(var(--h) 100% 80%),hsl(calc(var(--h) + 45) 100% 82%));box-shadow:0 0 10px hsl(var(--h) 100% 75% / .6);transition:width .25s linear,top .15s,height .15s}
 .mp-bar b{position:absolute;top:2px;left:0;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.4);transform:scale(0);transition:transform .15s,left .25s linear}
 .mp-bar:hover b,.mp-bar:focus-visible b,.mp-bar.drag b{transform:scale(1)}
 .mp-bar.drag i,.mp-bar.drag b{transition:none}
-.music-toggle{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#fff;color:#6e42c8;font-size:20px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.25);transition:transform .15s;-webkit-tap-highlight-color:transparent}
-.music-toggle:hover{transform:scale(1.07)}.music-toggle:disabled{opacity:.55;cursor:default;transform:none}
+.music-toggle{--d:78px;position:relative;flex:none;display:grid;place-items:center;width:var(--d);height:var(--d);padding:0;border:0;border-radius:50%;background:#16112b;color:#fff;font-size:calc(var(--d)*.27);cursor:pointer;box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.14);transition:transform .15s,box-shadow .3s;-webkit-tap-highlight-color:transparent}
+.dsk{position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle,transparent 0 30%,rgba(0,0,0,.35) 30% 31%,transparent 31%),conic-gradient(from 20deg,rgba(255,255,255,0) 0,rgba(255,255,255,.28) 10%,rgba(255,255,255,0) 22%,rgba(255,255,255,0) 50%,rgba(255,255,255,.28) 60%,rgba(255,255,255,0) 72%),repeating-radial-gradient(circle,#1d1738 0 1.5px,#2a2250 1.5px 3px);animation:mpSpin 5s linear infinite;animation-play-state:paused}
+.dsk::after{content:"";position:absolute;inset:31%;border-radius:50%;background:linear-gradient(135deg,hsl(var(--h) 95% 68%),hsl(calc(var(--h) + 55) 90% 58%));box-shadow:0 0 0 2px rgba(255,255,255,.25),inset 0 0 8px rgba(0,0,0,.25);transition:background .6s}
+.music-card.playing .dsk{animation-play-state:running}
+@keyframes mpSpin{to{transform:rotate(360deg)}}
+.music-card.playing .music-toggle{animation:mpGlow 2.4s ease-out infinite}
+@keyframes mpGlow{0%{box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.14),0 0 0 0 hsl(var(--h) 100% 75% / .55)}75%,100%{box-shadow:0 12px 28px rgba(0,0,0,.5),0 0 0 2px rgba(255,255,255,.14),0 0 0 16px hsl(var(--h) 100% 75% / 0)}}
+.music-toggle:hover{transform:scale(1.05)}.music-toggle:active{transform:scale(.96)}
+.music-toggle:disabled{opacity:.55;cursor:default;transform:none;animation:none}
+.music-toggle #music-icon{position:relative;z-index:1;display:grid;place-items:center;filter:drop-shadow(0 1px 3px rgba(0,0,0,.45))}
 .music-toggle .ic{width:1em;height:1em;fill:currentColor}
-.mp-sk{flex:none;display:grid;place-items:center;width:32px;height:32px;padding:0;border:0;border-radius:50%;background:transparent;color:#fff;font-size:15px;cursor:pointer;transition:background .15s;-webkit-tap-highlight-color:transparent}
+.mp-sk{flex:none;display:grid;place-items:center;width:30px;height:30px;padding:0;border:0;border-radius:50%;background:transparent;color:rgba(255,255,255,.92);font-size:15px;cursor:pointer;transition:background .15s,transform .1s;-webkit-tap-highlight-color:transparent}
+.mp-sk:active{transform:scale(.92)}
 .mp-sk:hover,.music-card.open #music-list{background:rgba(255,255,255,.22)}.mp-sk[hidden]{display:none}
 .mp-sk .ic{width:1em;height:1em;fill:currentColor}
 .music-menu{position:absolute;z-index:6;bottom:calc(100% + 10px);left:0;right:0;max-height:min(46vh,280px);overflow:auto;padding:6px;border-radius:18px;background:rgba(18,14,40,.95);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 44px rgba(0,0,0,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;animation:mmUp .16s ease}
 .music-menu[hidden]{display:none}
 @keyframes mmUp{from{opacity:0;transform:translateY(8px)}}
+@media (max-width:430px){.music-toggle{--d:66px}.music-card{gap:12px;padding:12px 14px 12px 12px}.mp-cnt{display:none}}
 .music-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:12px;background:transparent;color:#fff;font-size:.9rem;text-align:left;cursor:pointer}
 .music-menu button .mn{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .music-menu button .mi{flex:none;width:20px;text-align:center;font-size:.8rem;color:rgba(255,255,255,.7)}
@@ -124,7 +143,6 @@ h1 b{display:block;font-size:clamp(4rem,15vw,8rem);line-height:.95;background:li
 @keyframes eqb{0%,100%{height:3px}50%{height:13px}}
 .site-audio{display:none}
 /* Volumen: panel con deslizador y silencio (barra de tareas y reproductor) */
-.music-card{width:min(372px,calc(100% - 24px))}
 #vbtn .ic,.vp-mute .ic,.sfxb .ic{fill:none}
 .volpop{position:fixed;z-index:80;width:236px;padding:12px;border-radius:16px;background:rgba(18,14,40,.95);border:1px solid rgba(255,255,255,.2);box-shadow:0 18px 44px rgba(0,0,0,.5);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:#fff;animation:mmUp .16s ease}
 .volpop[hidden]{display:none}
@@ -471,7 +489,9 @@ button, .fo, .di, .tab, .ti {
  .cdc2{min-width:56px;padding:6px 8px 5px}.cdc2 b{font-size:1.35rem}
  #cake{width:min(100%,190px)}
  .hero{padding-bottom:4px}
- .music-card{margin-top:8px;margin-bottom:2px}
+ .music-card{margin-top:8px;margin-bottom:2px;padding:8px 14px 8px 10px;gap:12px}
+ .music-toggle{--d:58px}
+ .mp-row1{min-height:26px}
 }
 @media (min-width:761px) and (max-height:440px){
  .homei{padding-top:36px}
@@ -483,8 +503,9 @@ button, .fo, .di, .tab, .ti {
  .cdr{gap:6px}
  #cake{width:min(100%,140px)}
  .wish{margin-top:2px;font-size:.78rem}
- .music-card{margin-top:4px;padding:6px 12px 6px 6px}
- .music-toggle{width:38px;height:38px}
+ .music-card{margin-top:4px;padding:6px 12px 6px 8px}
+ .music-toggle{--d:46px}
+ .mp-main>b{font-size:.92rem}.mp-row1{min-height:22px}.mp-sk{width:26px;height:26px}
 }
 @media (min-width:761px) and (max-height:370px){
  .homei{padding-top:34px}
@@ -540,12 +561,17 @@ img,video,svg{-webkit-user-drag:none}
 </div>
 </div>
 <div class="music-card" id="music-card">
-  <button class="music-toggle" id="music-toggle" type="button" aria-label="Reproducir"><span id="music-icon"></span></button>
-  <div class="mp-main"><b id="music-title">…</b><div class="mp-bar" id="mp-bar" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i><b id="mp-knob"></b></div></div>
-  <button class="mp-sk" id="music-prev" type="button" aria-label="Canción anterior" hidden></button>
-  <button class="mp-sk" id="music-next" type="button" aria-label="Canción siguiente" hidden></button>
-  <button class="mp-sk" id="music-list" type="button" aria-label="Elegir canción" aria-haspopup="listbox" hidden></button>
-  <button class="mp-sk" id="vbtn" type="button" aria-label="Volumen" aria-haspopup="dialog" title="Volumen"></button>
+  <button class="music-toggle" id="music-toggle" type="button" aria-label="Reproducir"><span class="dsk" aria-hidden="true"></span><span id="music-icon"></span></button>
+  <div class="mp-main">
+   <div class="mp-row1"><span class="mp-st" id="music-st">Música</span><span class="mp-cnt" id="music-cnt"></span><span class="eqb" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="mp-sp"></span>
+    <button class="mp-sk" id="music-prev" type="button" aria-label="Canción anterior" hidden></button>
+    <button class="mp-sk" id="music-next" type="button" aria-label="Canción siguiente" hidden></button>
+    <button class="mp-sk" id="music-list" type="button" aria-label="Elegir canción" aria-haspopup="listbox" hidden></button>
+    <button class="mp-sk" id="vbtn" type="button" aria-label="Volumen" aria-haspopup="dialog" title="Volumen"></button>
+   </div>
+   <b id="music-title">…</b>
+   <div class="mp-seek"><span class="mp-t" id="mp-cur">0:00</span><div class="mp-bar" id="mp-bar" role="slider" tabindex="0" aria-label="Progreso de la canción" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="mp-fill"></i><b id="mp-knob"></b></div><span class="mp-t" id="mp-dur">0:00</span></div>
+  </div>
   <div class="music-menu" id="music-menu" role="listbox" aria-label="Elegir canción" hidden></div>
   <audio id="site-audio" preload="metadata"></audio>
 </div>
@@ -882,10 +908,13 @@ async function audSrc(n){if(LOCAL){if(!ROOT)return null;try{const d=await ROOT.g
 const mPlaying=()=>!AUD.paused&&!AUD.ended;
 /* avisos de error: se muestran unos segundos en el lugar del título */
 function mSub(t){mMsgUntil=Date.now()+3500;$("#music-title").textContent=t;setTimeout(paintMusic,3600)}
+const mFmt=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+":"+String(t%60).padStart(2,"0")};
 function paintProgress(){const d=AUD.duration,c=AUD.currentTime||0,f=isFinite(d)&&d>0?Math.min(1,c/d):0;
+$("#mp-cur").textContent=mFmt(c);$("#mp-dur").textContent=isFinite(d)?mFmt(d):"0:00";
 $("#mp-fill").style.width=f*100+"%";$("#mp-knob").style.left=f*100+"%";mBar.setAttribute("aria-valuenow",Math.round(f*100))}
 function paintMusic(){const pl=mPlaying(),n=MT.length;
 $("#music-icon").innerHTML=ic(pl?"mpause":"mplay");
+mCard.classList.toggle("playing",pl);{const tt=n?MT[Math.max(MI,0)].t:"";let hh=330;if(tt){let k=0;for(const c of tt)k=(k*31+c.charCodeAt(0))%997;hh=[330,285,255,210,185,15,345,40][k%8]}mCard.style.setProperty("--h",hh);$("#music-cnt").textContent=n>1?(Math.max(MI,0)+1)+"/"+n:""}$("#music-st").textContent=n?(pl?"Sonando":"En pausa"):"Música";
 mBtn.setAttribute("aria-label",pl?"Pausar canción":"Reproducir canción");mBtn.title=pl?"Pausar":"Reproducir";mBtn.disabled=!n;
 mPrev.hidden=mNext.hidden=mList.hidden=n<2;if(n<2)mHide();mBar.style.opacity=n?"":".5";
 if(Date.now()>=mMsgUntil)$("#music-title").textContent=n?MT[Math.max(MI,0)].t:(LOCAL&&!ROOT?"Conectá la carpeta de la web":"Sin canciones");

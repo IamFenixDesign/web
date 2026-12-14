@@ -554,9 +554,33 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 @keyframes twA{50%{opacity:.3}}
 @keyframes twB{50%{opacity:.2}}
 :root[data-theme="dark"] .home .ht .sub,:root[data-theme="dark"] .home .ht .cdl,:root[data-theme="dark"] .home .wish{text-shadow:0 1px 3px rgba(0,0,20,.6)}
+
+/* Ajustes superiores */
+#settings-btn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:45;width:42px;height:42px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:13px;background:rgba(20,15,48,.42);color:#fff;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 5px 18px rgba(0,0,0,.18);font-size:19px;transition:transform .18s,background .18s}
+#settings-btn:hover{transform:rotate(25deg);background:rgba(20,15,48,.65)}
+#settings-panel{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end;align-items:flex-start;padding:68px 18px 18px;background:var(--ov);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+#settings-panel[hidden]{display:none}
+.settings-card{width:min(390px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;padding:20px;background:var(--pane);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh)}
+.settings-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.settings-head h2{margin:0;font-size:1.15rem}
+.settings-close{width:34px;height:34px;border:0;border-radius:9px;background:var(--tab);display:grid;place-items:center}
+.settings-label{display:block;margin:16px 0 9px;color:var(--mu);font-size:.82rem;font-weight:650}
+.settings-themes{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+.settings-choice{padding:11px;border:1px solid var(--bd);border-radius:11px;background:var(--card);color:var(--tx);font-weight:600}
+.settings-choice.on{border-color:var(--acc);box-shadow:inset 0 0 0 1px var(--acc)}
+.settings-colors{display:flex;flex-wrap:wrap;gap:11px}
+.settings-color{width:34px;height:34px;border:3px solid var(--pane);outline:1px solid var(--bd);border-radius:50%;padding:0}
+.settings-color.on{outline:2px solid var(--tx);outline-offset:2px}
+.settings-credit{display:flex;align-items:center;gap:10px;width:100%;margin-top:19px;padding:12px;border:1px solid var(--bd);border-radius:11px;background:var(--tab);color:var(--tx);text-align:left;font-weight:600}
+.settings-credit .ic{color:var(--acc)}
+.settings-credits-content{margin-top:12px;padding:14px;border:1px solid var(--bd);border-radius:11px;background:var(--card);color:var(--tx);font-size:.92rem;line-height:1.55}
+.settings-credits-content p{margin:0}
+@media(max-width:760px){#settings-btn{top:calc(10px + env(safe-area-inset-top,0px));right:10px}}
 </style>
 </head>
 <body>
+<button id="settings-btn" type="button" aria-label="Ajustes" title="Ajustes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.72.2l-.07.05h-3.4l-.04-.08a1.7 1.7 0 0 0-1.43-1.04l-.09-.01-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.9 14.1l-.03-.08v-3.4l.08-.04a1.7 1.7 0 0 0 1.04-1.43l.01-.09 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.08-.03h3.4l.04.08a1.7 1.7 0 0 0 1.43 1.04l.09.01 1.7 2.94-.06.06A1.7 1.7 0 0 0 22.3 13l.03.08v1.84z" transform="translate(-4 -3) scale(.92)"/></svg></button>
+<div id="settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="settings-card"><div class="settings-head"><h2 id="settings-title">Ajustes</h2><button class="settings-close" id="settings-close" type="button" aria-label="Cerrar"></button></div><span class="settings-label">Apariencia</span><div class="settings-themes"><button class="settings-choice" data-mode="dark" type="button">Oscuro</button><button class="settings-choice" data-mode="light" type="button">Claro</button></div><span class="settings-label">Color de acento</span><div class="settings-colors" id="settings-colors"><button class="settings-color" data-color="#8f73ff" style="background:#8f73ff" aria-label="Violeta"></button><button class="settings-color" data-color="#ff5fa2" style="background:#ff5fa2" aria-label="Rosa"></button><button class="settings-color" data-color="#2ec4ff" style="background:#2ec4ff" aria-label="Celeste"></button><button class="settings-color" data-color="#3ddc97" style="background:#3ddc97" aria-label="Verde"></button><button class="settings-color" data-color="#ff9f1c" style="background:#ff9f1c" aria-label="Naranja"></button><button class="settings-color" data-color="#e34b4b" style="background:#e34b4b" aria-label="Rojo"></button></div><div class="settings-credits-section"><span class="settings-label">Créditos</span><div class="settings-credits-content" id="settings-credits-content"><p>Gracias a todos los que participaron en este proyecto y en este regalo para Isa.</p></div></div></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ve" viewBox="0 0 90 60"><rect width="90" height="20" fill="#ffcc00"/><rect y="20" width="90" height="20" fill="#00247d"/><rect y="40" width="90" height="20" fill="#cf142b"/><g fill="#fff"><polygon points="31.9,32.0 32.7,34.2 35.1,34.3 33.3,35.8 33.9,38.1 31.9,36.8 29.9,38.1 30.5,35.8 28.7,34.3 31.1,34.2"/><polygon points="33.7,28.0 34.5,30.3 36.9,30.4 35.0,31.9 35.7,34.2 33.7,32.9 31.7,34.2 32.3,31.9 30.4,30.4 32.8,30.3"/><polygon points="36.6,24.9 37.5,27.1 39.9,27.2 38.0,28.7 38.6,31.0 36.6,29.7 34.6,31.0 35.3,28.7 33.4,27.2 35.8,27.1"/><polygon points="40.5,22.8 41.3,25.1 43.7,25.2 41.9,26.7 42.5,29.0 40.5,27.7 38.5,29.0 39.2,26.7 37.3,25.2 39.7,25.1"/><polygon points="44.9,22.1 45.7,24.3 48.1,24.4 46.2,25.9 46.9,28.3 44.9,26.9 42.9,28.3 43.5,25.9 41.6,24.4 44.0,24.3"/><polygon points="49.2,22.8 50.1,25.0 52.5,25.1 50.6,26.6 51.2,28.9 49.2,27.6 47.2,28.9 47.9,26.6 46.0,25.1 48.4,25.0"/><polygon points="53.2,24.7 54.0,27.0 56.4,27.1 54.5,28.6 55.1,30.9 53.2,29.6 51.2,30.9 51.8,28.6 49.9,27.1 52.3,27.0"/><polygon points="56.2,27.8 57.0,30.1 59.4,30.2 57.6,31.7 58.2,34.0 56.2,32.7 54.2,34.0 54.8,31.7 53.0,30.2 55.4,30.1"/></g></symbol></svg>
 
 <div class="desk">
@@ -611,7 +635,6 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 </div>
 <dialog id="vw"><div class="dh"><b id="vt"></b><button id="vx" aria-label="Cerrar"></button></div><div id="vs"><button class="vn" id="vp" aria-label="Anterior" hidden></button><div id="vb"></div><button class="vn" id="vn" aria-label="Siguiente" hidden></button></div></dialog>
 <div id="lf" hidden role="dialog" aria-modal="true" aria-label="Carta especial"><button id="lx" aria-label="Cerrar la carta"></button><div class="paper on" id="lp"></div></div>
-<div id="crd" hidden role="dialog" aria-modal="true" aria-labelledby="crt"><div class="cdc cr"><button class="cdx" id="crx" type="button" aria-label="Cerrar"></button><span class="hr" id="cr-h"></span><h2 id="crt">Créditos</h2><p>Gracias a todos los que participaron en este proyecto y en este regalo para Isa.</p></div></div>
 <div id="cd" hidden role="dialog" aria-modal="true" aria-labelledby="cdt"><div class="cdc"><button class="cdx" id="cdx" aria-label="Cerrar"></button><div class="cdi" id="cdi"></div><h2 id="cdt">Carta especial</h2><p class="cdm" id="cmsg">Escribe la combinación para abrirla</p><div class="cdd" id="cdd"></div><div class="cdk" id="cdk"></div><button class="cgo" id="cgo" type="button" hidden>¿Necesitas ayuda?</button><div id="cg"></div></div></div>
 <button id="pick" hidden></button>
 <div class="volpop" id="volpop" role="dialog" aria-label="Volumen" hidden>
@@ -667,8 +690,19 @@ const isC=id=>isM(id)||id==="dedicatorias";
 /* El contenido sale solo de los archivos de cada carpeta: no hay textos ni fotos de ejemplo dentro de la web */
 const DEF={fotos:[],videos:[],dedicatorias:[],carta:[]};
 /* ===== Interfaz ===== */
-$("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="${n}" aria-label="${n}">${ic(i)}</button>`).join("")+`<button class="ti" id="crb" type="button" title="Créditos" aria-label="Créditos" aria-haspopup="dialog">${ic("heart")}</button><div class="tray">${ic("wifi")}<div id="clk"></div></div>`;
+$("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="${n}" aria-label="${n}">${ic(i)}</button>`).join("")+`<div class="tray">${ic("wifi")}<div id="clk"></div></div>`;
 $("#vx").innerHTML=ic("x");
+$("#settings-close").innerHTML=ic("x");
+const SETTINGS_COLORS=["#8f73ff","#ff5fa2","#2ec4ff","#3ddc97","#ff9f1c","#e34b4b"];
+function setTheme(mode,save=true){document.documentElement.dataset.theme=mode;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));if(save)try{localStorage.setItem("isa:theme",mode)}catch(e){}}
+function setAccent(color,save=true){document.documentElement.style.setProperty("--acc",color);if(save)try{localStorage.setItem("isa:accent",color)}catch(e){};document.querySelectorAll("[data-color]").forEach(b=>b.classList.toggle("on",b.dataset.color.toLowerCase()===color.toLowerCase()))}
+try{const savedTheme=localStorage.getItem("isa:theme");if(savedTheme==="light"||savedTheme==="dark")setTheme(savedTheme,false);const savedAccent=localStorage.getItem("isa:accent");if(savedAccent&&/^#[0-9a-f]{6}$/i.test(savedAccent))setAccent(savedAccent,false);else setAccent(document.documentElement.dataset.theme==="dark"?"#8f73ff":"#7a4dff",false)}catch(e){setAccent("#8f73ff",false)}
+function openSettings(){$("#settings-panel").hidden=false;$("#settings-close").focus()}
+function closeSettings(){$("#settings-panel").hidden=true;$("#settings-btn").focus()}
+$("#settings-btn").onclick=openSettings;$("#settings-close").onclick=closeSettings;$("#settings-panel").addEventListener("click",e=>{if(e.target.id==="settings-panel")closeSettings()});
+document.querySelectorAll("[data-mode]").forEach(b=>b.onclick=()=>setTheme(b.dataset.mode));document.querySelectorAll("[data-color]").forEach(b=>b.onclick=()=>setAccent(b.dataset.color));
+
+
 const C=["#ff5fa2","#ffd23f","#7c5cff","#2ec4ff","#3ddc97","#ff8a3d","#ffcc00","#2f5fe0","#e5243b"],VZC=["#ffcc00","#2f5fe0","#e5243b"];
 const bunt=()=>{$("#bun").innerHTML=Array.from({length:Math.ceil(innerWidth/50)},(_,k)=>`<i style="background:${VZC[k%3]}"></i>`).join("")};bunt();addEventListener("resize",bunt);
 const hero=$(".hero");
@@ -782,12 +816,6 @@ if(h53("isa-carta:"+CB)===CODE_H){sfx("ok");$("#cd").hidden=true;openLetter()}
 else{sfx("err");CBUSY=true;$("#cmsg").textContent="Combinación incorrecta";$("#cmsg").classList.add("err");const d=$("#cdd");d.classList.remove("err");void d.offsetWidth;d.classList.add("err");
 setTimeout(()=>{CB="";CBUSY=false;d.classList.remove("err");$("#cmsg").classList.remove("err");$("#cmsg").textContent="Inténtalo de nuevo";cPaint()},700)}}
 $("#cdk").addEventListener("click",e=>{const b=e.target.closest("button[data-k]");if(b)cPress(b.dataset.k)});
-$("#cr-h").innerHTML=ic("heart");$("#crx").innerHTML=ic("x");
-function openCred(){$("#crd").hidden=false;$("#crx").focus()}
-function closeCred(){$("#crd").hidden=true;$("#crb").focus()}
-$("#crb").onclick=openCred;$("#crx").onclick=closeCred;
-$("#crd").addEventListener("click",e=>{if(e.target===$("#crd"))closeCred()});
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!$("#crd").hidden)closeCred()});
 $("#cdx").onclick=closeCode;$("#cd").addEventListener("click",e=>{if(e.target===$("#cd"))closeCode()});
 /* Minijuego de pistas: lee carta-especial/pistas.txt. Cada línea:  dígito | pregunta | respuesta (varias con /) | ayuda extra (opcional) */
 let GM=false,PS=[],PI=0,PD=new Set(),PTRY=0,PKEY="";

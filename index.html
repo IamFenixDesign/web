@@ -645,13 +645,14 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 .win .pane>#c-fotos>.fl,.win .pane>#c-videos>.fl,.win .pane>#c-dedicatorias>.fl{flex:0 0 auto}
 .win .stb{position:sticky;bottom:0;z-index:3;margin:auto calc(-1*var(--pp)) 0;padding:10px var(--pp) 10px;background:var(--pg);border-top:1px solid var(--bd)}
 .win .pane>#c-fotos>.fl,.win .pane>#c-videos>.fl,.win .pane>#c-dedicatorias>.fl{margin-bottom:16px}
-.win .fl{grid-template-columns:repeat(auto-fill,minmax(clamp(104px,20cqi,190px),1fr));gap:clamp(8px,1.6cqi,14px)}
+.win .fl{grid-template-columns:repeat(auto-fill,minmax(clamp(92px,14cqi,150px),1fr));gap:clamp(6px,1.2cqi,10px)}
 .win .vg{grid-template-columns:repeat(auto-fill,minmax(clamp(150px,26cqi,240px),1fr))}
 .win .env{width:min(300px,76cqi)}
 .win h2{font-size:clamp(1.25rem,3.4cqi,1.6rem)}
 .win .cg{font-size:clamp(.88rem,2.2cqi,1rem);margin-top:clamp(8px,2cqi,14px)}
 .win .cat{padding:clamp(5px,1.2cqi,7px) clamp(10px,2cqi,14px);font-size:clamp(.76rem,1.9cqi,.84rem)}
 .win .fo b{font-size:clamp(.78rem,1.9cqi,.88rem)}
+.win .fo{padding:6px 6px 0}.win .fo .th{margin-bottom:6px}
 }
 @container win (max-width:560px){
 .win .ab{padding:6px 10px;font-size:.74rem}
@@ -668,8 +669,20 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 .win .wc button{width:38px}
 }
 @container win (min-width:900px){
-.win .fl{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+.win .fl{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
 }
+/* Menos espacios vacíos dentro de las apps */
+.win .mu:empty{display:none}
+.win h2{margin:0 0 2px}
+.win .mu{margin:0 0 10px}
+.win .em{padding:12px;gap:4px}
+.win .em .ic{font-size:34px}
+.win .cats{margin-bottom:10px}
+.win .cg{margin-top:10px}
+.win .cg:first-child{margin-top:0}
+.win .cs2{padding:2px 0}
+.win .hint{margin-top:10px}
+.win .pane>#c-fotos>.fl,.win .pane>#c-videos>.fl,.win .pane>#c-dedicatorias>.fl{margin-bottom:8px}
 /* Tiradores para redimensionar ventanas (solo escritorio) */
 .win .rz{position:absolute;z-index:8;touch-action:none;background:transparent}
 .rz-n,.rz-s{left:12px;right:12px;height:5px;cursor:ns-resize}

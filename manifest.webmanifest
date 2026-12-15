@@ -1,0 +1,10 @@
+{
+  "name": "Feliz cumpleaños Isa",
+  "short_name": "Feliz Isa",
+  "start_url": "/web/",
+  "scope": "/web/",
+  "display": "standalone",
+  "background_color": "#110c30",
+  "theme_color": "#110c30",
+  "orientation": "any"
+}

@@ -576,9 +576,98 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 .settings-credits-content{margin-top:12px;padding:14px;border:1px solid var(--bd);border-radius:11px;background:var(--card);color:var(--tx);font-size:.92rem;line-height:1.55}
 .settings-credits-content p{margin:0}
 @media(max-width:760px){#settings-btn{top:auto;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:80}}
+/* Pantalla de carga estilo Windows 11 */
+#boot{position:fixed;inset:0;z-index:2147483000;display:flex;flex-direction:column;align-items:center;justify-content:center;background:#000;color:#fff;opacity:1;transition:opacity .6s ease,visibility .6s}
+#boot.out{opacity:0;visibility:hidden;pointer-events:none}
+#boot{gap:20px}
+#boot .bcake{width:132px;margin-bottom:4px;cursor:default;animation:bootin .9s ease both;-webkit-tap-highlight-color:transparent}
+#boot .bcake svg{display:block;width:100%;height:auto;filter:drop-shadow(0 8px 22px rgba(255,95,162,.25))}
+#boot .bt{font-size:.95rem;letter-spacing:.04em;color:rgba(255,255,255,.72);animation:bootin 1.2s .3s ease both}
+#boot .bcd{text-align:center;animation:bootin 1.2s .5s ease both}#boot .bcd[hidden]{display:none}
+#boot .bxl{margin:0 0 10px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+#boot .bxr{display:flex;gap:10px;justify-content:center}
+#boot .bxc{min-width:70px;padding:10px 8px 8px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+#boot .bxc b{display:block;font-size:1.9rem;font-weight:700;line-height:1.1;font-variant-numeric:tabular-nums}
+#boot .bxc span{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+#boot .bgo{font-size:1.5rem;font-weight:700;animation:bootin .6s ease both}
+@media (max-width:430px){#boot .bxc{min-width:58px}#boot .bxc b{font-size:1.5rem}#boot .bxr{gap:7px}}
+#boot .pbw{position:absolute;bottom:8vh;width:min(340px,72vw);text-align:center}
+#boot .pb{height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
+#boot .pb i{display:block;height:100%;width:0;border-radius:4px;background:#fff;transition:width .25s linear}
+#boot .pp{margin-top:10px;font-size:.78rem;letter-spacing:.08em;color:rgba(255,255,255,.6);font-variant-numeric:tabular-nums}
+/* Apps: íconos redondeados con color propio (en vez de carpetas) */
+.ap{--g:linear-gradient(135deg,#7c5cff,#2ec4ff);display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:9px;background:var(--g);color:#fff;font-size:17px;box-shadow:0 2px 6px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.4)}
+.ap .ic{font-size:inherit;color:#fff!important;filter:drop-shadow(0 1px 1px rgba(0,0,0,.25))}
+.ap.sm{width:24px;height:24px;border-radius:7px;font-size:14px;box-shadow:0 1px 3px rgba(0,0,0,.25),inset 0 1px 0 rgba(255,255,255,.4)}
+.ap.lg{width:60px;height:60px;border-radius:16px;font-size:30px;box-shadow:0 6px 14px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.45)}
+.ap[data-app=inicio]{--g:linear-gradient(135deg,#2f5fe0,#2ec4ff)}
+.ap[data-app=fotos]{--g:linear-gradient(135deg,#ff5fa2,#ff8a3d)}
+.ap[data-app=videos]{--g:linear-gradient(135deg,#7c5cff,#2ec4ff)}
+.ap[data-app=dedicatorias]{--g:linear-gradient(135deg,#ffb300,#ff6a3d)}
+.ap[data-app=carta]{--g:linear-gradient(135deg,#e5243b,#ff5fa2)}
+.ti .ap{transition:transform .15s}.ti:hover .ap{transform:translateY(-2px) scale(1.06)}
+.di{width:96px}.di:hover .ap.lg{transform:scale(1.06)}.di .ap.lg{transition:transform .15s}
+/* Contenido adaptable al tamaño de cada ventana (no al de la pantalla) */
+@media (min-width:761px){
+.win{container-type:inline-size;container-name:win}
+.win .pane{--pp:clamp(12px,3.2cqi,28px);padding:var(--pp) var(--pp) 14px}
+.win .pane:has(.stb){padding-bottom:0}
+.win .pane>#c-fotos,.win .pane>#c-videos,.win .pane>#c-dedicatorias{display:flex;flex-direction:column;min-height:100%}
+.win .pane>#c-fotos>.fl,.win .pane>#c-videos>.fl,.win .pane>#c-dedicatorias>.fl{flex:0 0 auto}
+.win .stb{position:sticky;bottom:0;z-index:3;margin:auto calc(-1*var(--pp)) 0;padding:10px var(--pp) 10px;background:var(--pg);border-top:1px solid var(--bd)}
+.win .pane>#c-fotos>.fl,.win .pane>#c-videos>.fl,.win .pane>#c-dedicatorias>.fl{margin-bottom:16px}
+.win .fl{grid-template-columns:repeat(auto-fill,minmax(clamp(104px,20cqi,190px),1fr));gap:clamp(8px,1.6cqi,14px)}
+.win .vg{grid-template-columns:repeat(auto-fill,minmax(clamp(150px,26cqi,240px),1fr))}
+.win .env{width:min(300px,76cqi)}
+.win h2{font-size:clamp(1.25rem,3.4cqi,1.6rem)}
+.win .cg{font-size:clamp(.88rem,2.2cqi,1rem);margin-top:clamp(8px,2cqi,14px)}
+.win .cat{padding:clamp(5px,1.2cqi,7px) clamp(10px,2cqi,14px);font-size:clamp(.76rem,1.9cqi,.84rem)}
+.win .fo b{font-size:clamp(.78rem,1.9cqi,.88rem)}
+}
+@container win (max-width:560px){
+.win .ab{padding:6px 10px;font-size:.74rem}
+.win .ab span{padding:4px 9px}
+.win .tt{font-size:.82rem}
+.win .cat small{display:none}
+.win .stb{font-size:.72rem}
+.win .note{padding:16px}
+}
+@container win (max-width:430px){
+.win .ab{display:none}
+.win .fl{grid-template-columns:repeat(2,minmax(0,1fr))}
+.win .vg{grid-template-columns:minmax(0,1fr)}
+.win .wc button{width:38px}
+}
+@container win (min-width:900px){
+.win .fl{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
+}
+/* Tiradores para redimensionar ventanas (solo escritorio) */
+.win .rz{position:absolute;z-index:8;touch-action:none;background:transparent}
+.rz-n,.rz-s{left:12px;right:12px;height:5px;cursor:ns-resize}
+.rz-e,.rz-w{top:12px;bottom:12px;width:5px;cursor:ew-resize}
+.rz-n{top:0}.rz-s{bottom:0}.rz-e{right:0}.rz-w{left:0}
+.rz-ne,.rz-nw,.rz-se,.rz-sw{width:12px;height:12px}
+.rz-ne{top:0;right:0;cursor:nesw-resize}.rz-sw{bottom:0;left:0;cursor:nesw-resize}
+.rz-nw{top:0;left:0;cursor:nwse-resize}.rz-se{bottom:0;right:0;cursor:nwse-resize}
+.win.sized .pane{flex:1 1 0%}
+.win.rszing{user-select:none;-webkit-user-select:none}
+.win.rszing .pane{pointer-events:none}
+@media (max-width:760px){.win .rz{display:none}}
 </style>
 </head>
 <body>
+<div id="boot" role="status" aria-live="polite" aria-label="Cargando"><div class="bcake"><svg viewBox="0 20 220 210" aria-hidden="true">
+<ellipse cx="110" cy="214" rx="96" ry="10" fill="#000" opacity=".18"/>
+<rect x="26" y="150" width="168" height="62" rx="14" fill="#ff8fc7"/>
+<g fill="#fff"><rect x="26" y="150" width="168" height="14" rx="7"/><circle cx="40" cy="164" r="8"/><circle cx="62" cy="166" r="7"/><circle cx="84" cy="165" r="8"/><circle cx="110" cy="167" r="7"/><circle cx="134" cy="165" r="8"/><circle cx="158" cy="166" r="7"/><circle cx="180" cy="164" r="8"/></g>
+<g><rect x="60" y="188" width="6" height="3" fill="#ffd23f"/><rect x="92" y="194" width="6" height="3" fill="#2ec4ff"/><rect x="128" y="190" width="6" height="3" fill="#7c5cff"/><rect x="156" y="196" width="6" height="3" fill="#ffd23f"/></g>
+<rect x="52" y="104" width="116" height="48" rx="12" fill="#b79cff"/>
+<g fill="#fff"><rect x="52" y="104" width="116" height="12" rx="6"/><circle cx="66" cy="117" r="7"/><circle cx="90" cy="119" r="7"/><circle cx="114" cy="118" r="7"/><circle cx="138" cy="119" r="7"/><circle cx="156" cy="117" r="7"/></g>
+<rect x="84" y="64" width="9" height="42" rx="3" fill="#ffd23f"/><rect x="106" y="64" width="9" height="42" rx="3" fill="#2ec4ff"/><rect x="128" y="64" width="9" height="42" rx="3" fill="#ff5fa2"/>
+<g class="flame"><path d="M88.500 60c-7-9 0-14 0-22 7 8 7 14 0 22z" fill="#ff9f1c"/><path d="M88.500 58c-3-4 0-7 0-10 3 3 3 6 0 10z" fill="#ffe14d"/></g>
+<g class="flame" style="animation-delay:.15s"><path d="M110.500 60c-7-9 0-14 0-22 7 8 7 14 0 22z" fill="#ff9f1c"/><path d="M110.500 58c-3-4 0-7 0-10 3 3 3 6 0 10z" fill="#ffe14d"/></g>
+<g class="flame" style="animation-delay:.3s"><path d="M132.500 60c-7-9 0-14 0-22 7 8 7 14 0 22z" fill="#ff9f1c"/><path d="M132.500 58c-3-4 0-7 0-10 3 3 3 6 0 10z" fill="#ffe14d"/></g>
+</svg></div><div class="bt">Cumpleaños de Isa</div><div class="bcd" id="bcd" hidden></div><div class="pbw"><div class="pb" id="bpb" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="pp" id="bpp">0%</div></div></div>
 <button id="settings-btn" type="button" aria-label="Ajustes" title="Ajustes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.72.2l-.07.05h-3.4l-.04-.08a1.7 1.7 0 0 0-1.43-1.04l-.09-.01-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.9 14.1l-.03-.08v-3.4l.08-.04a1.7 1.7 0 0 0 1.04-1.43l.01-.09 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.08-.03h3.4l.04.08a1.7 1.7 0 0 0 1.43 1.04l.09.01 1.7 2.94-.06.06A1.7 1.7 0 0 0 22.3 13l.03.08v1.84z" transform="translate(-4 -3) scale(.92)"/></svg></button>
 <div id="settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="settings-card"><div class="settings-head"><h2 id="settings-title">Ajustes</h2><button class="settings-close" id="settings-close" type="button" aria-label="Cerrar"></button></div><span class="settings-label">Apariencia</span><div class="settings-themes"><button class="settings-choice" data-mode="dark" type="button">Oscuro</button><button class="settings-choice" data-mode="light" type="button">Claro</button></div><span class="settings-label">Color de acento</span><div class="settings-colors" id="settings-colors"><button class="settings-color" data-color="#8f73ff" style="background:#8f73ff" aria-label="Violeta"></button><button class="settings-color" data-color="#ff5fa2" style="background:#ff5fa2" aria-label="Rosa"></button><button class="settings-color" data-color="#2ec4ff" style="background:#2ec4ff" aria-label="Celeste"></button><button class="settings-color" data-color="#3ddc97" style="background:#3ddc97" aria-label="Verde"></button><button class="settings-color" data-color="#ff9f1c" style="background:#ff9f1c" aria-label="Naranja"></button><button class="settings-color" data-color="#e34b4b" style="background:#e34b4b" aria-label="Rojo"></button></div><div class="settings-credits-section"><span class="settings-label">Créditos</span><div class="settings-credits-content" id="settings-credits-content"><p>Gracias a todos los que participaron en este proyecto y en este regalo para Isa.</p></div></div></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ve" viewBox="0 0 90 60"><rect width="90" height="20" fill="#ffcc00"/><rect y="20" width="90" height="20" fill="#00247d"/><rect y="40" width="90" height="20" fill="#cf142b"/><g fill="#fff"><polygon points="31.9,32.0 32.7,34.2 35.1,34.3 33.3,35.8 33.9,38.1 31.9,36.8 29.9,38.1 30.5,35.8 28.7,34.3 31.1,34.2"/><polygon points="33.7,28.0 34.5,30.3 36.9,30.4 35.0,31.9 35.7,34.2 33.7,32.9 31.7,34.2 32.3,31.9 30.4,30.4 32.8,30.3"/><polygon points="36.6,24.9 37.5,27.1 39.9,27.2 38.0,28.7 38.6,31.0 36.6,29.7 34.6,31.0 35.3,28.7 33.4,27.2 35.8,27.1"/><polygon points="40.5,22.8 41.3,25.1 43.7,25.2 41.9,26.7 42.5,29.0 40.5,27.7 38.5,29.0 39.2,26.7 37.3,25.2 39.7,25.1"/><polygon points="44.9,22.1 45.7,24.3 48.1,24.4 46.2,25.9 46.9,28.3 44.9,26.9 42.9,28.3 43.5,25.9 41.6,24.4 44.0,24.3"/><polygon points="49.2,22.8 50.1,25.0 52.5,25.1 50.6,26.6 51.2,28.9 49.2,27.6 47.2,28.9 47.9,26.6 46.0,25.1 48.4,25.0"/><polygon points="53.2,24.7 54.0,27.0 56.4,27.1 54.5,28.6 55.1,30.9 53.2,29.6 51.2,30.9 51.8,28.6 49.9,27.1 52.3,27.0"/><polygon points="56.2,27.8 57.0,30.1 59.4,30.2 57.6,31.7 58.2,34.0 56.2,32.7 54.2,34.0 54.8,31.7 53.0,30.2 55.4,30.1"/></g></symbol></svg>
@@ -690,7 +779,7 @@ const isC=id=>isM(id)||id==="dedicatorias";
 /* El contenido sale solo de los archivos de cada carpeta: no hay textos ni fotos de ejemplo dentro de la web */
 const DEF={fotos:[],videos:[],dedicatorias:[],carta:[]};
 /* ===== Interfaz ===== */
-$("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="${n}" aria-label="${n}">${ic(i)}</button>`).join("")+`<div class="tray">${ic("wifi")}<div id="clk"></div></div>`;
+$("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="${n}" aria-label="${n}"><span class="ap" data-app="${id}">${ic(i)}</span></button>`).join("")+`<div class="tray">${ic("wifi")}<div id="clk"></div></div>`;
 $("#vx").innerHTML=ic("x");
 $("#settings-close").innerHTML=ic("x");
 const SETTINGS_COLORS=["#8f73ff","#ff5fa2","#2ec4ff","#3ddc97","#ff9f1c","#e34b4b"];
@@ -709,10 +798,10 @@ const hero=$(".hero");
 [["#ff5fa2","4%","30%"],["#2ec4ff","44%","6%"],["#ffd23f","92%","40%"],["#7c5cff","2%","68%"]].forEach(([c,l,t])=>hero.insertAdjacentHTML("beforeend",`<svg class="bl" style="left:${l};top:${t}" viewBox="0 0 40 70" aria-hidden="true"><ellipse cx="20" cy="22" rx="16" ry="20" fill="${c}"/><path d="M20 42l-3 5h6z" fill="${c}"/><path d="M20 47c-4 8 4 12 0 22" fill="none" stroke="currentColor" opacity=".5"/><ellipse cx="14" cy="14" rx="4" ry="6" fill="#fff" opacity=".4" transform="rotate(-20 14 14)"/></svg>`));
 for(let n=0;n<26;n++)hero.insertAdjacentHTML("beforeend",`<i class="cf2" style="left:${Math.random()*100}%;background:${C[n%C.length]};animation-duration:${(5+Math.random()*6).toFixed(1)}s;animation-delay:${(-Math.random()*10).toFixed(1)}s"></i>`);
 const F={},W=T.slice(1);let z=10,cur=null;
-$("#icons").innerHTML=W.map(([id,n,i])=>`<button class="di" data-o="${id}"><span class="fi"><svg class="f" viewBox="0 0 64 56" aria-hidden="true"><path d="M4 8a4 4 0 0 1 4-4h14l6 6h28a4 4 0 0 1 4 4v34a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#f2a900"/><path d="M4 18h56v30a4 4 0 0 1-4 4H8a4 4 0 0 1-4-4z" fill="#ffd25f"/></svg>${ic(i)}</span>${n}</button>`).join("");
+$("#icons").innerHTML=W.map(([id,n,i])=>`<button class="di" data-o="${id}"><span class="ap lg" data-app="${id}">${ic(i)}</span>${n}</button>`).join("");
 $("#c-inicio").classList.add("homei");$("#home").appendChild($("#c-inicio"));
 W.forEach(([id,n,i],k)=>{const w=document.createElement("section");w.className="win";w.id="w-"+id;w.style.setProperty("--o",k);
-w.innerHTML=`<div class="tb"><div class="tt">${ic(i)}<span>${n}</span></div><div class="wc"><button data-a="min" aria-label="Minimizar">${ic("min")}</button><button data-a="max" aria-label="Maximizar">${ic("max")}</button><button data-a="x" aria-label="Cerrar">${ic("x")}</button></div></div><div class="ab">${ic("home")}Cumpleaños de Isa<b>›</b><span>${n}</span></div><div class="pane"></div>`;
+w.innerHTML=`<div class="tb"><div class="tt"><span class="ap sm" data-app="${id}">${ic(i)}</span><span>${n}</span></div><div class="wc"><button data-a="min" aria-label="Minimizar">${ic("min")}</button><button data-a="x" aria-label="Cerrar">${ic("x")}</button></div></div><div class="pane"></div>${["n","s","e","w","ne","nw","se","sw"].map(d=>`<i class="rz rz-${d}" data-d="${d}" aria-hidden="true"></i>`).join("")}`;
 w.querySelector(".pane").appendChild($("#c-"+id));$("#wins").appendChild(w);F[id]=w;w.addEventListener("pointerdown",()=>foc(id))});
 function sync(){document.querySelector(".ti[data-o=inicio]").classList.toggle("act",!W.some(([id])=>F[id].classList.contains("open")&&!F[id].classList.contains("mini")));W.forEach(([id])=>{const w=F[id],b=document.querySelector(`.ti[data-o=${id}]`),o=w.classList.contains("open");b.classList.toggle("run",o);b.classList.toggle("act",o&&cur===id&&!w.classList.contains("mini"));w.classList.toggle("act",cur===id)})}
 function foc(id){cur=id;F[id].style.zIndex=++z;sync()}
@@ -722,7 +811,27 @@ function openW(id){if(!F[id])return desk();F[id].classList.add("open");F[id].cla
 function closeW(id){F[id].classList.remove("open","max","mini");if(cur===id){cur=W.map(t=>t[0]).filter(x=>F[x].classList.contains("open")&&!F[x].classList.contains("mini")).sort((a,b)=>F[b].style.zIndex-F[a].style.zIndex)[0]||null}sync();hsh(cur)}
 function mini(id){F[id].classList.add("mini");if(cur===id)cur=null;sync()}
 function tog(id){if(id==="inicio")return desk();const w=F[id];if(w.classList.contains("open")&&!w.classList.contains("mini")&&cur===id)mini(id);else openW(id)}
-document.addEventListener("click",e=>{const a=e.target.closest("[data-a]");if(a){const id=a.closest(".win").id.slice(2),k=a.dataset.a;if(k==="x")closeW(id);else if(k==="min")mini(id);else F[id].classList.toggle("max");return}const o=e.target.closest("[data-o]");if(o){o.classList.contains("ti")?tog(o.dataset.o):openW(o.dataset.o)}});
+document.addEventListener("click",e=>{const a=e.target.closest("[data-a]");if(a){const id=a.closest(".win").id.slice(2),k=a.dataset.a;if(k==="x")closeW(id);else if(k==="min")mini(id);return}const o=e.target.closest("[data-o]");if(o){o.classList.contains("ti")?tog(o.dataset.o):openW(o.dataset.o)}});
+/* Redimensionar ventanas con el mouse desde los bordes y esquinas (sin maximizar) */
+{const MINW=320,MINH=220,wins=$("#wins");let R=null;
+const cl=(v,a,b)=>Math.min(Math.max(v,a),Math.max(a,b));
+document.addEventListener("pointerdown",e=>{const h=e.target.closest&&e.target.closest(".rz");if(!h||innerWidth<=760||e.button>0)return;
+e.preventDefault();const w=h.closest(".win"),b=wins.getBoundingClientRect(),r=w.getBoundingClientRect();
+R={w,h,d:h.dataset.d,x:e.clientX,y:e.clientY,l:r.left-b.left,t:r.top-b.top,W:r.width,H:r.height,bw:b.width,bh:b.height,id:e.pointerId};
+w.classList.add("sized","rszing");w.style.maxHeight="none";w.style.maxWidth="none";
+w.style.left=R.l+"px";w.style.top=R.t+"px";w.style.width=R.W+"px";w.style.height=R.H+"px";
+try{h.setPointerCapture(e.pointerId)}catch(_){}});
+document.addEventListener("pointermove",e=>{if(!R||e.pointerId!==R.id)return;const dx=e.clientX-R.x,dy=e.clientY-R.y,d=R.d,s=R.w.style;
+if(d.includes("e")){s.width=cl(R.W+dx,MINW,R.bw-R.l)+"px"}
+if(d.includes("w")){const nw=cl(R.W-dx,MINW,R.l+R.W);s.width=nw+"px";s.left=(R.l+R.W-nw)+"px"}
+if(d.includes("s")){s.height=cl(R.H+dy,MINH,R.bh-R.t)+"px"}
+if(d.includes("n")){const nh=cl(R.H-dy,MINH,R.t+R.H);s.height=nh+"px";s.top=(R.t+R.H-nh)+"px"}});
+const end=e=>{if(!R||e.pointerId!==R.id)return;R.w.classList.remove("rszing");R=null};
+document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+/* Si se achica el navegador, las ventanas con tamaño propio se acomodan dentro del área */
+addEventListener("resize",()=>{const b=wins.getBoundingClientRect();document.querySelectorAll(".win.sized").forEach(w=>{
+const W=Math.min(w.offsetWidth,b.width),H=Math.min(w.offsetHeight,b.height),L=cl(w.offsetLeft,0,b.width-W),T=cl(w.offsetTop,0,b.height-H);
+w.style.width=W+"px";w.style.height=H+"px";w.style.left=L+"px";w.style.top=T+"px"})});}
 window.addEventListener("hashchange",()=>{const h=location.hash.slice(1);if(F[h])openW(h)});
 function toast(m){const t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(()=>t.classList.remove("on"),2600)}
 let VL=null,VI=0,VTK=0;
@@ -869,7 +978,7 @@ if(id!=="fotos"&&id!=="videos")b.lastChild.textContent=it.n;b.onclick=()=>view(i
 function draw(id){const g=$("#fl-"+id);g.innerHTML="";const M=isC(id);let cs=[],hc=false;
 if(M){cs=cats(id);hc=cs.some(([c])=>c!=="");if(!hc)CAT[id]=undefined;else if(CAT[id]===undefined||!cs.some(([c])=>c===CAT[id]))CAT[id]=cs[0][0];paintCats(id,cs,hc)}
 const L=M?visible(id):D[id];
-if(!(D[id]||[]).length)g.innerHTML=`<div class="em">${ic(id==="fotos"?"photo":id==="videos"?"film":"note")}<b>Esta carpeta está vacía</b><small>${LOCAL?`Conecta la carpeta de la web con el botón de abajo para ver los archivos de ${DIR[id]}.`:`Los archivos agregados a la carpeta ${DIR[id]} aparecerán aquí.`}</small></div>`;
+if(!(D[id]||[]).length)g.innerHTML=`<div class="em">${ic(id==="fotos"?"photo":id==="videos"?"film":"note")}<b>Aún no hay nada aquí</b><small>${LOCAL?`Conecta la carpeta de la web con el botón de abajo para ver los archivos de ${DIR[id]}.`:`Los archivos agregados a la carpeta ${DIR[id]} aparecerán aquí.`}</small></div>`;
 let k=0;
 L.forEach(it=>tile(id,it,k++,g));
 const nf=cs.filter(([c])=>c!=="").length;
@@ -1015,6 +1124,29 @@ function burst2(){const r=$("#lf").getBoundingClientRect();for(let n=0;n<40;n++)
 function clk(){const d=new Date();$("#clk").innerHTML=d.toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"})+"<br>"+d.toLocaleDateString("es",{day:"numeric",month:"numeric",year:"numeric"})}
 clk();setInterval(clk,30000);
 if(F[location.hash.slice(1)])openW(location.hash.slice(1));else sync();
+/* Pantalla de carga con barra de progreso y cuenta regresiva: la página queda bloqueada hasta el 21 de diciembre 00:00 (hora de Buenos Aires).
+   Para saltarla: Alt + Shift + S (o 5 toques seguidos sobre la torta en el celular). */
+{const SKIP={alt:true,shift:true,ctrl:false,code:"KeyS"};
+const b=document.getElementById("boot"),box=document.getElementById("bcd"),bar=b.querySelector("#bpb"),fill=bar.firstElementChild,pp=document.getElementById("bpp"),
+t0=performance.now(),A=Date.UTC(ANIO,11,21,3),S=A-30*864e5;
+const blk=[document.querySelector(".desk"),document.getElementById("settings-btn"),document.getElementById("settings-panel")].filter(Boolean);
+let done=false,iv=0,pv=0,locked=Date.now()<A;
+const lock=v=>blk.forEach(e=>{e.inert=v;if(v)e.setAttribute("aria-hidden","true");else e.removeAttribute("aria-hidden")});
+const prog=p=>{p=Math.max(0,Math.min(100,p));fill.style.width=p+"%";pp.textContent=Math.floor(p)+"%";bar.setAttribute("aria-valuenow",Math.floor(p))};
+const hide=()=>{if(done||!b)return;done=true;clearInterval(iv);clearInterval(pv);prog(100);document.documentElement.style.overflow="";lock(false);b.classList.add("out");setTimeout(()=>b.remove(),800);if(typeof fiesta==="function")setTimeout(fiesta,300)};
+/* Saltar la carga */
+addEventListener("keydown",e=>{if(done)return;if(e.code===SKIP.code&&e.altKey===SKIP.alt&&e.shiftKey===SKIP.shift&&e.ctrlKey===SKIP.ctrl){e.preventDefault();hide()}});
+{let n=0,tm=0;b.querySelector(".bcake").addEventListener("click",()=>{clearTimeout(tm);if(++n>=5){hide();return}tm=setTimeout(()=>n=0,1500)})}
+if(locked){lock(true);document.documentElement.style.overflow="hidden";box.hidden=false;
+ const z=x=>String(x).padStart(2,"0"),L=["días","horas","min","seg"];
+ const tick=()=>{if(done)return;const r=A-Date.now();prog((Date.now()-S)/(A-S)*100);
+  if(r<=0){clearInterval(iv);box.innerHTML='<div class="bgo">¡Feliz cumpleaños, Isa!</div>';setTimeout(hide,2200);return}
+  const s=Math.floor(r/1e3),v=[Math.floor(s/86400),Math.floor(s%86400/3600),Math.floor(s%3600/60),s%60];
+  box.innerHTML=`<p class="bxl">Faltan para el 21 de diciembre</p><div class="bxr">${v.map((x,i)=>`<div class="bxc"><b>${i?z(x):x}</b><span>${L[i]}</span></div>`).join("")}</div>`};
+ iv=setInterval(tick,250);tick()}
+else{let ld=document.readyState==="complete";if(!ld)addEventListener("load",()=>ld=true);
+ pv=setInterval(()=>{const f=Math.min(1,(performance.now()-t0)/2600);prog(ld?f*100:Math.min(f*100,92));if(f>=1&&ld)hide()},60);
+ setTimeout(hide,6000)}}
 </script>
 </body>
 </html>

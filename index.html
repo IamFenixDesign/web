@@ -591,6 +591,19 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 #boot .bxc span{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.6)}
 #boot .bgo{font-size:1.5rem;font-weight:700;animation:bootin .6s ease both}
 @media (max-width:430px){#boot .bxc{min-width:58px}#boot .bxc b{font-size:1.5rem}#boot .bxr{gap:7px}}
+#boot .bgf{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:6px;animation:bootin 1.2s .7s ease both}#boot .bgf[hidden]{display:none}
+#boot .bgf button{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:99px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.07);color:#fff;font-size:.88rem;font-weight:600;cursor:pointer;transition:background .15s,transform .15s}
+#boot .bgf button:hover,#boot .bgf button:focus-visible{background:rgba(255,255,255,.16);transform:translateY(-2px);outline:0}
+#boot .bmod{position:fixed;inset:0;z-index:5;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.78);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}#boot .bmod[hidden]{display:none}
+#boot .bcard{position:relative;width:min(340px,100%);padding:30px 22px 26px;border-radius:20px;background:#141414;border:1px solid rgba(255,255,255,.16);text-align:center;box-shadow:0 20px 60px rgba(0,0,0,.6);animation:bootin .35s ease both}
+#boot .bx{display:grid;place-items:center;padding:0;position:absolute;top:8px;right:10px;width:34px;height:34px;border:0;border-radius:8px;background:transparent;color:#fff;font-size:24px;line-height:1;cursor:pointer}#boot .bx:hover{background:rgba(255,255,255,.12)}
+#boot .bk{margin:0 0 6px;font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6)}
+#boot .bt2{margin:0;font-size:1.45rem;font-weight:800;line-height:1.2}
+#boot .gimg{display:block;max-width:100%;max-height:260px;margin:6px auto 14px;border-radius:12px;object-fit:contain;animation:bootin .5s ease both}
+#boot .gbox{width:96px;height:96px;margin:14px auto 14px;display:block;overflow:visible}
+#boot .gbox .lid{transform-box:fill-box;transform-origin:0 100%;animation:lidup .8s .25s cubic-bezier(.3,1.4,.5,1) both}
+@keyframes lidup{to{transform:translate(4px,-16px) rotate(-14deg)}}
+@media (max-width:430px){#boot .bgf button{padding:9px 14px;font-size:.82rem}}
 #boot .pbw{position:absolute;bottom:8vh;width:min(340px,72vw);text-align:center}
 #boot .pb{height:4px;border-radius:4px;background:rgba(255,255,255,.16);overflow:hidden}
 #boot .pb i{display:block;height:100%;width:0;border-radius:4px;background:#fff;transition:width .25s linear}
@@ -607,6 +620,22 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 .ap[data-app=carta]{--g:linear-gradient(135deg,#e5243b,#ff5fa2)}
 .ti .ap{transition:transform .15s}.ti:hover .ap{transform:translateY(-2px) scale(1.06)}
 .di{width:96px}.di:hover .ap.lg{transform:scale(1.06)}.di .ap.lg{transition:transform .15s}
+/* Vale (popup que se abre al tocar 3 veces la bandera) */
+.tkt{position:relative;display:flex;max-width:540px;margin-top:6px;border-radius:16px;background:var(--card);border:1px solid var(--bd);overflow:hidden;box-shadow:var(--sh)}
+.tkt .st{display:grid;place-items:center;flex:none;width:100px;font-size:38px;color:#fff;background:linear-gradient(135deg,#ffb300,#ff5fa2 55%,#7c5cff)}
+.tkt .bd{position:relative;flex:1;min-width:0;padding:22px 20px;border-left:2px dashed var(--bd)}
+.tkt .bd::before,.tkt .bd::after{content:"";position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--pg);border:1px solid var(--bd)}
+.tkt .bd::before{top:-11px}.tkt .bd::after{bottom:-11px}
+.tkt .k{margin:0 0 6px;font-size:.74rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--acc)}
+.tkt h3{margin:0;font-size:clamp(1.25rem,4.2vw,1.7rem);line-height:1.2}
+.tkt .to{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--bd);font-family:Caveat,"Segoe Script",cursive;font-size:1.35rem;color:var(--mu)}
+@media (max-width:560px){.tkt{flex-direction:column}.tkt .st{width:auto;height:70px}.tkt .bd{border-left:0;border-top:2px dashed var(--bd)}.tkt .bd::before{top:-11px;left:-11px}.tkt .bd::after{top:-11px;bottom:auto;left:auto;right:-11px}}
+.vz{user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#vl{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(6,6,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:up .3s ease}
+#vl[hidden]{display:none}
+#vl .tkt{width:min(540px,100%);margin:0;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#vl .vlx{padding:0;position:absolute;top:8px;right:8px;z-index:2;width:36px;height:36px;border:0;border-radius:50%;background:rgba(0,0,0,.28);color:#fff;font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#vl .vlx:hover{background:rgba(0,0,0,.45)}
 /* Contenido adaptable al tamaño de cada ventana (no al de la pantalla) */
 @media (min-width:761px){
 .win{container-type:inline-size;container-name:win}
@@ -667,7 +696,7 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 <g class="flame"><path d="M88.500 60c-7-9 0-14 0-22 7 8 7 14 0 22z" fill="#ff9f1c"/><path d="M88.500 58c-3-4 0-7 0-10 3 3 3 6 0 10z" fill="#ffe14d"/></g>
 <g class="flame" style="animation-delay:.15s"><path d="M110.500 60c-7-9 0-14 0-22 7 8 7 14 0 22z" fill="#ff9f1c"/><path d="M110.500 58c-3-4 0-7 0-10 3 3 3 6 0 10z" fill="#ffe14d"/></g>
 <g class="flame" style="animation-delay:.3s"><path d="M132.500 60c-7-9 0-14 0-22 7 8 7 14 0 22z" fill="#ff9f1c"/><path d="M132.500 58c-3-4 0-7 0-10 3 3 3 6 0 10z" fill="#ffe14d"/></g>
-</svg></div><div class="bt">Cumpleaños de Isa</div><div class="bcd" id="bcd" hidden></div><div class="pbw"><div class="pb" id="bpb" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="pp" id="bpp">0%</div></div></div>
+</svg></div><div class="bt">Cumpleaños de Isa</div><div class="bcd" id="bcd" hidden></div><div class="bgf" id="bgf" hidden><button type="button" data-g="1"><svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8C10 3 6 4.500 7.500 6.500 8.500 8 12 8 12 8zM12 8c2-5 6-3.500 4.500-1.500C15.500 8 12 8 12 8z"/></svg><span>Regalo 1</span></button></div><div class="bmod" id="bmod" hidden role="dialog" aria-modal="true" aria-labelledby="bmt"><div class="bcard"><button type="button" class="bx" id="bmx" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div id="bmb"></div></div></div><div class="pbw"><div class="pb" id="bpb" role="progressbar" aria-label="Progreso" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div><div class="pp" id="bpp">0%</div></div></div>
 <button id="settings-btn" type="button" aria-label="Ajustes" title="Ajustes"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .34 1.88l.06.06-1.7 2.94-.08-.02a1.7 1.7 0 0 0-1.72.2l-.07.05h-3.4l-.04-.08a1.7 1.7 0 0 0-1.43-1.04l-.09-.01-1.7-2.94.06-.06A1.7 1.7 0 0 0 9.9 14.1l-.03-.08v-3.4l.08-.04a1.7 1.7 0 0 0 1.04-1.43l.01-.09 2.94-1.7.06.06a1.7 1.7 0 0 0 1.88.34l.08-.03h3.4l.04.08a1.7 1.7 0 0 0 1.43 1.04l.09.01 1.7 2.94-.06.06A1.7 1.7 0 0 0 22.3 13l.03.08v1.84z" transform="translate(-4 -3) scale(.92)"/></svg></button>
 <div id="settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="settings-card"><div class="settings-head"><h2 id="settings-title">Ajustes</h2><button class="settings-close" id="settings-close" type="button" aria-label="Cerrar"></button></div><span class="settings-label">Apariencia</span><div class="settings-themes"><button class="settings-choice" data-mode="dark" type="button">Oscuro</button><button class="settings-choice" data-mode="light" type="button">Claro</button></div><span class="settings-label">Color de acento</span><div class="settings-colors" id="settings-colors"><button class="settings-color" data-color="#8f73ff" style="background:#8f73ff" aria-label="Violeta"></button><button class="settings-color" data-color="#ff5fa2" style="background:#ff5fa2" aria-label="Rosa"></button><button class="settings-color" data-color="#2ec4ff" style="background:#2ec4ff" aria-label="Celeste"></button><button class="settings-color" data-color="#3ddc97" style="background:#3ddc97" aria-label="Verde"></button><button class="settings-color" data-color="#ff9f1c" style="background:#ff9f1c" aria-label="Naranja"></button><button class="settings-color" data-color="#e34b4b" style="background:#e34b4b" aria-label="Rojo"></button></div><div class="settings-credits-section"><span class="settings-label">Créditos</span><div class="settings-credits-content" id="settings-credits-content"><p>Gracias a todos los que participaron en este proyecto y en este regalo para Isa.</p></div></div></div></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><symbol id="ve" viewBox="0 0 90 60"><rect width="90" height="20" fill="#ffcc00"/><rect y="20" width="90" height="20" fill="#00247d"/><rect y="40" width="90" height="20" fill="#cf142b"/><g fill="#fff"><polygon points="31.9,32.0 32.7,34.2 35.1,34.3 33.3,35.8 33.9,38.1 31.9,36.8 29.9,38.1 30.5,35.8 28.7,34.3 31.1,34.2"/><polygon points="33.7,28.0 34.5,30.3 36.9,30.4 35.0,31.9 35.7,34.2 33.7,32.9 31.7,34.2 32.3,31.9 30.4,30.4 32.8,30.3"/><polygon points="36.6,24.9 37.5,27.1 39.9,27.2 38.0,28.7 38.6,31.0 36.6,29.7 34.6,31.0 35.3,28.7 33.4,27.2 35.8,27.1"/><polygon points="40.5,22.8 41.3,25.1 43.7,25.2 41.9,26.7 42.5,29.0 40.5,27.7 38.5,29.0 39.2,26.7 37.3,25.2 39.7,25.1"/><polygon points="44.9,22.1 45.7,24.3 48.1,24.4 46.2,25.9 46.9,28.3 44.9,26.9 42.9,28.3 43.5,25.9 41.6,24.4 44.0,24.3"/><polygon points="49.2,22.8 50.1,25.0 52.5,25.1 50.6,26.6 51.2,28.9 49.2,27.6 47.2,28.9 47.9,26.6 46.0,25.1 48.4,25.0"/><polygon points="53.2,24.7 54.0,27.0 56.4,27.1 54.5,28.6 55.1,30.9 53.2,29.6 51.2,30.9 51.8,28.6 49.9,27.1 52.3,27.0"/><polygon points="56.2,27.8 57.0,30.1 59.4,30.2 57.6,31.7 58.2,34.0 56.2,32.7 54.2,34.0 54.8,31.7 53.0,30.2 55.4,30.1"/></g></symbol></svg>
@@ -724,6 +753,7 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 </div>
 <dialog id="vw"><div class="dh"><b id="vt"></b><button id="vx" aria-label="Cerrar"></button></div><div id="vs"><button class="vn" id="vp" aria-label="Anterior" hidden></button><div id="vb"></div><button class="vn" id="vn" aria-label="Siguiente" hidden></button></div></dialog>
 <div id="lf" hidden role="dialog" aria-modal="true" aria-label="Carta especial"><button id="lx" aria-label="Cerrar la carta"></button><div class="paper on" id="lp"></div></div>
+<div id="vl" hidden role="dialog" aria-modal="true" aria-label="Tatuaje de sello de amistad"><div class="tkt"><button type="button" class="vlx" id="vlx" aria-label="Cerrar"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><div class="st" aria-hidden="true"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8C10 3 6 4.5 7.5 6.5 8.5 8 12 8 12 8zM12 8c2-5 6-3.5 4.5-1.5C15.5 8 12 8 12 8z"/></svg></div><div class="bd"><h3>Tatuaje de sello de amistad</h3><p class="to">Para Isa</p></div></div></div>
 <div id="cd" hidden role="dialog" aria-modal="true" aria-labelledby="cdt"><div class="cdc"><button class="cdx" id="cdx" aria-label="Cerrar"></button><div class="cdi" id="cdi"></div><h2 id="cdt">Carta especial</h2><p class="cdm" id="cmsg">Escribe la combinación para abrirla</p><div class="cdd" id="cdd"></div><div class="cdk" id="cdk"></div><button class="cgo" id="cgo" type="button" hidden>¿Necesitas ayuda?</button><div id="cg"></div></div></div>
 <button id="pick" hidden></button>
 <div class="volpop" id="volpop" role="dialog" aria-label="Volumen" hidden>
@@ -1124,6 +1154,26 @@ function burst2(){const r=$("#lf").getBoundingClientRect();for(let n=0;n<40;n++)
 function clk(){const d=new Date();$("#clk").innerHTML=d.toLocaleTimeString("es",{hour:"2-digit",minute:"2-digit"})+"<br>"+d.toLocaleDateString("es",{day:"numeric",month:"numeric",year:"numeric"})}
 clk();setInterval(clk,30000);
 if(F[location.hash.slice(1)])openW(location.hash.slice(1));else sync();
+/* Vale: se abre al tocar 3 veces seguidas la bandera de Venezuela */
+{const vl=document.getElementById("vl"),vx=document.getElementById("vlx"),tg=document.querySelector(".vz");let n=0,tm=0,prev=null;
+const close=()=>{vl.hidden=true;if(prev&&prev.focus)prev.focus();prev=null};
+const open=()=>{prev=document.activeElement;vl.hidden=false;vx.focus();if(typeof fiesta==="function")fiesta(.5)};
+if(tg)tg.addEventListener("click",()=>{clearTimeout(tm);if(++n>=3){n=0;open();return}tm=setTimeout(()=>n=0,700)});
+vx.addEventListener("click",close);vl.addEventListener("click",e=>{if(e.target===vl)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!vl.hidden){e.stopPropagation();close()}},true)}
+/* Regalos en la pantalla de carga */
+{const bgf=document.getElementById("bgf"),mod=document.getElementById("bmod"),mb=document.getElementById("bmb");
+const BOX='<svg class="gbox" viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="44" width="68" height="44" rx="6" fill="#ff5fa2"/><rect x="42" y="44" width="12" height="44" fill="#ffd23f"/><g class="lid"><rect x="10" y="30" width="76" height="18" rx="5" fill="#b79cff"/><rect x="42" y="30" width="12" height="18" fill="#ffd23f"/><path d="M48 30C40 12 24 18 31 26c4 4 17 4 17 4zM48 30c8-18 24-12 17-4-4 4-17 4-17 4z" fill="#ffd23f"/></g></svg>';
+const G={1:()=>BOX+'<p class="bk">Primer regalo</p><h2 class="bt2" id="bmt">Un Funko Pop de Kakashi</h2>'};
+const close=()=>{mod.hidden=true;mb.innerHTML=""};
+/* Foto del Funko: poné tu imagen en la carpeta regalos/ con el nombre funko-kakashi.jpg (o .jpeg, .png, .webp) */
+const funko=()=>{const base="regalos/funko-kakashi.",ex=["jpg","jpeg","png","webp"];let i=0;const im=new Image();im.className="gimg";im.alt="Funko Pop de Kakashi";
+im.onload=()=>{const bx=mb.querySelector(".gbox");if(bx)bx.replaceWith(im)};im.onerror=()=>{if(++i<ex.length)im.src=base+ex[i]};im.src=base+ex[0]};
+bgf.addEventListener("click",e=>{const g=e.target.closest("button[data-g]");if(!g||!G[g.dataset.g])return;mb.innerHTML=G[g.dataset.g]();mod.hidden=false;document.getElementById("bmx").focus();if(g.dataset.g==="1")funko()});
+document.getElementById("bmx").addEventListener("click",close);
+mod.addEventListener("click",e=>{if(e.target===mod)close()});
+addEventListener("keydown",e=>{if(e.key==="Escape"&&!mod.hidden){e.stopPropagation();close()}},true);
+window.__bgf=bgf}
 /* Pantalla de carga con barra de progreso y cuenta regresiva: la página queda bloqueada hasta el 21 de diciembre 00:00 (hora de Buenos Aires).
    Para saltarla: Alt + Shift + S (o 5 toques seguidos sobre la torta en el celular). */
 {const SKIP={alt:true,shift:true,ctrl:false,code:"KeyS"};
@@ -1137,7 +1187,7 @@ const hide=()=>{if(done||!b)return;done=true;clearInterval(iv);clearInterval(pv)
 /* Saltar la carga */
 addEventListener("keydown",e=>{if(done)return;if(e.code===SKIP.code&&e.altKey===SKIP.alt&&e.shiftKey===SKIP.shift&&e.ctrlKey===SKIP.ctrl){e.preventDefault();hide()}});
 {let n=0,tm=0;b.querySelector(".bcake").addEventListener("click",()=>{clearTimeout(tm);if(++n>=5){hide();return}tm=setTimeout(()=>n=0,1500)})}
-if(locked){lock(true);document.documentElement.style.overflow="hidden";box.hidden=false;
+if(locked){lock(true);document.documentElement.style.overflow="hidden";box.hidden=false;document.getElementById("bgf").hidden=false;
  const z=x=>String(x).padStart(2,"0"),L=["días","horas","min","seg"];
  const tick=()=>{if(done)return;const r=A-Date.now();prog((Date.now()-S)/(A-S)*100);
   if(r<=0){clearInterval(iv);box.innerHTML='<div class="bgo">¡Feliz cumpleaños, Isa!</div>';setTimeout(hide,2200);return}

@@ -5,13 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Feliz cumpleaños Isa</title>
 <meta name="description" content="Una página especial para celebrar el cumpleaños de Isa.">
-<meta name="theme-color" content="#110c30" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#f2eaff" media="(prefers-color-scheme: light)">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Feliz Isa">
-<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#110c30">
 <meta property="og:title" content="Feliz cumpleaños Isa">
 <meta property="og:description" content="Una página especial con videos, una dedicatoria y una carta.">
 <meta property="og:type" content="website">
@@ -435,18 +429,6 @@ button, .fo, .di, .tab, .ti {
   touch-action: manipulation;
 }
 @supports (-webkit-touch-callout: none) {
-  html, body {
-    width: 100%;
-    min-width: 0;
-    overflow: hidden;
-    background: var(--bg);
-  }
-  body {
-    min-height: 100vh;
-    min-height: 100svh;
-    min-height: 100dvh;
-    padding: 0;
-  }
   .desk {
     height: -webkit-fill-available;
     height: 100svh;
@@ -480,15 +462,9 @@ button, .fo, .di, .tab, .ti {
 }
 @media (max-width: 760px) {
   .desk {
-    inset: 0;
-    width: 100%;
     height: 100vh;
     height: 100svh;
     height: 100dvh;
-    padding-top: env(safe-area-inset-top, 0px);
-    padding-right: env(safe-area-inset-right, 0px);
-    padding-left: env(safe-area-inset-left, 0px);
-    padding-bottom: 0;
     grid-template-rows: minmax(0, 1fr) auto;
   }
   .area { height: 100%; }
@@ -600,41 +576,6 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 .settings-credits-content{margin-top:12px;padding:14px;border:1px solid var(--bd);border-radius:11px;background:var(--card);color:var(--tx);font-size:.92rem;line-height:1.55}
 .settings-credits-content p{margin:0}
 @media(max-width:760px){#settings-btn{top:auto;right:12px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:80}}
-
-
-/* Corrección de fondo y área segura inferior para iOS instalado en pantalla de inicio */
-html, body {
-  background-color: var(--tb) !important;
-  min-height: 100%;
-}
-body {
-  background-image: var(--bg) !important;
-  background-repeat: no-repeat;
-  background-attachment: fixed;
-  background-size: cover;
-}
-.desk {
-  min-height: 100%;
-  min-height: 100dvh;
-}
-.tk {
-  background-color: var(--tb) !important;
-  background-clip: border-box;
-}
-@supports (-webkit-touch-callout: none) {
-  @media (max-width: 760px) {
-    html, body { min-height: -webkit-fill-available; }
-    .desk {
-      height: 100%;
-      height: 100dvh;
-      padding-bottom: 0;
-    }
-    .tk {
-      padding-bottom: max(env(safe-area-inset-bottom, 0px), 8px);
-    }
-  }
-}
-
 </style>
 </head>
 <body>
@@ -753,7 +694,7 @@ $("#tk").innerHTML=T.map(([id,n,i])=>`<button class="ti" data-o="${id}" title="$
 $("#vx").innerHTML=ic("x");
 $("#settings-close").innerHTML=ic("x");
 const SETTINGS_COLORS=["#8f73ff","#ff5fa2","#2ec4ff","#3ddc97","#ff9f1c","#e34b4b"];
-function setTheme(mode,save=true){document.documentElement.dataset.theme=mode;document.querySelectorAll("meta[name=\"theme-color\"]").forEach(m=>m.content=mode==="dark"?"#110c30":"#f2eaff");document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));if(save)try{localStorage.setItem("isa:theme",mode)}catch(e){}}
+function setTheme(mode,save=true){document.documentElement.dataset.theme=mode;document.querySelectorAll("[data-mode]").forEach(b=>b.classList.toggle("on",b.dataset.mode===mode));if(save)try{localStorage.setItem("isa:theme",mode)}catch(e){}}
 function setAccent(color,save=true){document.documentElement.style.setProperty("--acc",color);if(save)try{localStorage.setItem("isa:accent",color)}catch(e){};document.querySelectorAll("[data-color]").forEach(b=>b.classList.toggle("on",b.dataset.color.toLowerCase()===color.toLowerCase()))}
 try{const savedTheme=localStorage.getItem("isa:theme");if(savedTheme==="light"||savedTheme==="dark")setTheme(savedTheme,false);const savedAccent=localStorage.getItem("isa:accent");if(savedAccent&&/^#[0-9a-f]{6}$/i.test(savedAccent))setAccent(savedAccent,false);else setAccent(document.documentElement.dataset.theme==="dark"?"#8f73ff":"#7a4dff",false)}catch(e){setAccent("#8f73ff",false)}
 function openSettings(){$("#settings-panel").hidden=false;$("#settings-close").focus()}

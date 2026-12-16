@@ -649,7 +649,7 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 .win .pane>#c-fotos>.fl,.win .pane>#c-videos>.fl,.win .pane>#c-dedicatorias>.fl{flex:0 0 auto}
 .win .stb{position:sticky;bottom:0;z-index:3;margin:auto calc(-1*var(--pp)) 0;padding:10px var(--pp) 10px;background:var(--pg);border-top:1px solid var(--bd)}
 .win .pane>#c-fotos>.fl,.win .pane>#c-videos>.fl,.win .pane>#c-dedicatorias>.fl{margin-bottom:16px}
-.win .fl{grid-template-columns:repeat(auto-fill,minmax(clamp(92px,14cqi,150px),1fr));gap:clamp(6px,1.2cqi,10px)}
+.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,clamp(92px,14cqi,150px)),100%),1fr));gap:clamp(6px,1.2cqi,10px)}
 .win .vg{grid-template-columns:repeat(auto-fill,minmax(clamp(150px,26cqi,240px),1fr))}
 .win .env{width:min(300px,76cqi)}
 .win h2{font-size:clamp(1.25rem,3.4cqi,1.6rem)}
@@ -673,7 +673,7 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 .win .wc button{width:38px}
 }
 @container win (min-width:900px){
-.win .fl{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,140px),100%),1fr))}
 }
 html.nocarta [data-o=carta],html.nocarta #w-carta{display:none!important}
 /* Menos espacios vacíos dentro de las apps */
@@ -858,7 +858,17 @@ function sync(){document.querySelector(".ti[data-o=inicio]").classList.toggle("a
 function foc(id){cur=id;F[id].style.zIndex=++z;sync()}
 function hsh(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
 function desk(){W.forEach(([id])=>{if(F[id].classList.contains("open"))F[id].classList.add("mini")});cur=null;sync();hsh("")}
-function openW(id){if(!F[id]||(id==="carta"&&!cartaOK()))return desk();F[id].classList.add("open");F[id].classList.remove("mini");foc(id);hsh(id)}
+/* Ajusta el ancho de cada ventana a lo que contiene (sin espacio vacío a los lados). Si la persona la redimensiona a mano, se respeta su tamaño. */
+const CELL={fotos:140,videos:170,dedicatorias:128};
+function fitWin(id){const w=F[id];if(!w||!CELL[id])return;
+if(innerWidth<=760||w.classList.contains("sized")){w.style.removeProperty("--cell");if(innerWidth<=760&&!w.classList.contains("sized"))w.style.removeProperty("width");return}
+const cell=CELL[id],gap=10,pad=28,n=document.querySelectorAll("#fl-"+id+" .fo").length,o=+(w.style.getPropertyValue("--o")||0),
+area=w.parentElement.clientWidth,maxW=Math.max(320,Math.min(960,area-16-o*26)),
+fit=Math.max(1,Math.floor((maxW-2*pad-2+gap)/(cell+gap))),cols=n?Math.min(n,fit):0;
+let W=cols?cols*cell+(cols-1)*gap+2*pad+2:420;W=Math.min(maxW,Math.max(380,W));
+w.style.setProperty("--cell",cell+"px");w.style.width=W+"px"}
+addEventListener("resize",()=>Object.keys(CELL).forEach(fitWin));
+function openW(id){if(!F[id]||(id==="carta"&&!cartaOK()))return desk();fitWin(id);F[id].classList.add("open");F[id].classList.remove("mini");foc(id);hsh(id)}
 function closeW(id){F[id].classList.remove("open","max","mini");if(cur===id){cur=W.map(t=>t[0]).filter(x=>F[x].classList.contains("open")&&!F[x].classList.contains("mini")).sort((a,b)=>F[b].style.zIndex-F[a].style.zIndex)[0]||null}sync();hsh(cur)}
 function mini(id){F[id].classList.add("mini");if(cur===id)cur=null;sync()}
 function tog(id){if(id==="inicio")return desk();const w=F[id];if(w.classList.contains("open")&&!w.classList.contains("mini")&&cur===id)mini(id);else openW(id)}
@@ -1033,7 +1043,7 @@ if(!(D[id]||[]).length)g.innerHTML=`<div class="em">${ic(id==="fotos"?"photo":id
 let k=0;
 L.forEach(it=>tile(id,it,k++,g));
 const nf=cs.filter(([c])=>c!=="").length;
-$("#st-"+id).textContent=L.length+(L.length===1?" elemento":" elementos")+(hc?" · "+nf+(nf===1?" categoría":" categorías"):"")}
+$("#st-"+id).textContent=L.length+(L.length===1?" elemento":" elementos")+(hc?" · "+nf+(nf===1?" categoría":" categorías"):"");fitWin(id)}
 async function view(id,it,dir){const u=srcOf(id,it),b=$("#vb"),med=isMed(id,it);
 if(med){if(!(VL&&VL.id===id&&VL.l.includes(it)))VL={id,l:visible(id).filter(x=>isMed(id,x))};VI=Math.max(0,VL.l.indexOf(it))}else VL=null;
 if(id==="dedicatorias"&&!med){VL=null;let t=it.t;if(t==null&&u){t=await readText(id,it);if(t==null)t=""}openLetter(t,"ded");return}

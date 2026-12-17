@@ -1,10 +1,37 @@
 {
   "name": "Feliz cumpleaños Isa",
   "short_name": "Feliz Isa",
-  "start_url": "/web/",
-  "scope": "/web/",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
+  "orientation": "any",
+  "lang": "es",
   "background_color": "#110c30",
   "theme_color": "#110c30",
-  "orientation": "any"
+  "icons": [
+    {
+      "src": "metadatas/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "metadatas/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "metadatas/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "metadatas/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
 }

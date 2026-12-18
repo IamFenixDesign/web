@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .desk{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0}
 .area{position:relative;min-height:0}
 #wins{position:absolute;inset:0;pointer-events:none}
-.win{pointer-events:auto;position:absolute;display:none;flex-direction:column;left:calc(8px + var(--o,0)*26px);top:calc(var(--o,0)*26px);width:min(960px,calc(100% - 16px - var(--o,0)*26px));height:auto;max-height:calc(100% - 12px - var(--o,0)*26px);background:var(--win);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.win{pointer-events:auto;position:absolute;display:none;flex-direction:column;left:calc(8px + var(--o,0)*26px);top:calc(var(--o,0)*26px);width:min(1800px,calc(100% - 16px - var(--o,0)*26px));height:auto;max-height:calc(100% - 12px - var(--o,0)*26px);background:var(--win);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh);overflow:hidden}
 .win.open{display:flex}.win.mini{display:none!important}
 .win.max{left:0;top:0;width:100%;height:auto;max-height:100%}
 .win:not(.act) .tb{opacity:.8}
@@ -1693,6 +1693,71 @@ dialog::backdrop{animation:spFade .25s ease}
     box-shadow:none!important;
   }
 }
+
+/* ===== Apps más grandes: fotos, videos y dedicatorias ===== */
+@media (min-width:761px){
+.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,clamp(160px,20cqi,260px)),100%),1fr));gap:clamp(10px,1.6cqi,16px)}
+.win .vg{grid-template-columns:repeat(auto-fill,minmax(clamp(220px,28cqi,320px),1fr));gap:16px}
+.win .fo{padding:8px 8px 2px}.win .fo .th{margin-bottom:8px;border-radius:10px}
+.win .fo b{font-size:clamp(.9rem,1.7cqi,1.05rem)}
+.win .th.doc{aspect-ratio:3/2;font-size:clamp(56px,8cqi,92px)}
+.win #fl-dedicatorias .fo b{white-space:normal;text-align:center;font-size:clamp(1rem,1.9cqi,1.2rem);padding:2px 0 6px}
+.win .th.vd .pl{width:60px;height:60px;font-size:30px}
+.win .env{width:min(420px,80cqi)}
+.win h2{font-size:clamp(1.5rem,3.6cqi,2rem)}
+.win .mu{font-size:1.05rem}
+.win .cat{font-size:clamp(.9rem,1.9cqi,1rem);padding:8px 18px}
+.win .stb{font-size:.9rem}
+}
+@container win (min-width:900px){
+.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,230px),100%),1fr))}
+}
+@media (max-width:760px){
+.fl{gap:10px}
+.fo b{font-size:.98rem}
+.th.doc{aspect-ratio:3/2;font-size:64px}
+#fl-dedicatorias .fo b{white-space:normal;text-align:center;font-size:1.05rem}
+.cat{font-size:.95rem;padding:9px 16px}
+.win h2{font-size:1.6rem}
+}
+
+/* ===== Más grande en general (2.ª vuelta) ===== */
+@media (min-width:761px){
+.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,clamp(220px,24cqi,340px)),100%),1fr));gap:clamp(14px,1.8cqi,20px)}
+.win .vg{grid-template-columns:repeat(auto-fill,minmax(clamp(300px,34cqi,420px),1fr));gap:20px}
+.win .fo b{font-size:clamp(1.05rem,1.9cqi,1.25rem)}
+.win .th.doc{font-size:clamp(76px,10cqi,120px)}
+.win #fl-dedicatorias .fo b{font-size:clamp(1.15rem,2.1cqi,1.4rem)}
+.win .th.vd .pl{width:76px;height:76px;font-size:38px}
+.win .env{width:min(560px,85cqi)}
+.win .seal{width:74px;height:74px;font-size:36px}
+.win h2{font-size:clamp(1.8rem,4cqi,2.5rem)}
+.win .mu{font-size:1.2rem}
+.win .cat{font-size:clamp(1rem,2.1cqi,1.15rem);padding:10px 22px}
+.win .stb{font-size:1rem}
+.win .tt{font-size:1.05rem}
+.win .tb{min-height:48px}
+.win .wc button{width:56px}
+.win .note{font-size:1.15rem}
+.win .note p{font-size:1.25rem}
+.di{width:120px;font-size:.95rem}
+.ap.lg{width:76px;height:76px;font-size:38px}
+.ti{width:56px;height:50px;font-size:26px}
+}
+@container win (min-width:900px){
+.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,320px),100%),1fr))}
+}
+@media (max-width:760px){
+.fl{gap:12px}
+.fo b{font-size:1.1rem}
+.th.doc{font-size:76px}
+#fl-dedicatorias .fo b{font-size:1.2rem}
+.cat{font-size:1.05rem;padding:11px 18px}
+.win h2{font-size:1.9rem}
+.mu{font-size:1.1rem}
+.di{width:92px;font-size:.9rem}
+.ap.lg{width:68px;height:68px;font-size:34px}
+}
 </style>
 </head>
 <body>
@@ -1875,11 +1940,11 @@ function foc(id){cur=id;F[id].style.zIndex=++z;sync()}
 function hsh(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
 function desk(){W.forEach(([id])=>{if(F[id].classList.contains("open")){ghostOut(id,"min");F[id].classList.add("mini")}});cur=null;sync();hsh("")}
 /* Ajusta el ancho de cada ventana a lo que contiene (sin espacio vacío a los lados). Si la persona la redimensiona a mano, se respeta su tamaño. */
-const CELL={fotos:140,videos:170,dedicatorias:128};
+const CELL={fotos:320,videos:400,dedicatorias:280};
 function fitWin(id){const w=F[id];if(!w||!CELL[id])return;
 if(innerWidth<=760||w.classList.contains("sized")){w.style.removeProperty("--cell");if(innerWidth<=760&&!w.classList.contains("sized"))w.style.removeProperty("width");return}
-const cell=CELL[id],gap=10,pad=28,n=document.querySelectorAll("#fl-"+id+" .fo").length,o=+(w.style.getPropertyValue("--o")||0),
-area=w.parentElement.clientWidth,maxW=Math.max(320,Math.min(960,area-16-o*26)),
+const cell=CELL[id],gap=18,pad=32,n=document.querySelectorAll("#fl-"+id+" .fo").length,o=+(w.style.getPropertyValue("--o")||0),
+area=w.parentElement.clientWidth,maxW=Math.max(320,Math.min(1800,area-16-o*26)),
 fit=Math.max(1,Math.floor((maxW-2*pad-2+gap)/(cell+gap))),cols=n?Math.min(n,fit):0;
 let W=cols?cols*cell+(cols-1)*gap+2*pad+2:420;W=Math.min(maxW,Math.max(380,W));
 w.style.setProperty("--cell",cell+"px");w.style.width=W+"px"}

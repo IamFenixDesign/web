@@ -43,7 +43,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .desk{position:fixed;inset:0;display:grid;grid-template-rows:1fr auto;padding:calc(10px + env(safe-area-inset-top,0px)) 10px 0}
 .area{position:relative;min-height:0}
 #wins{position:absolute;inset:0;pointer-events:none}
-.win{pointer-events:auto;position:absolute;display:none;flex-direction:column;left:calc(8px + var(--o,0)*26px);top:calc(var(--o,0)*26px);width:min(1800px,calc(100% - 16px - var(--o,0)*26px));height:auto;max-height:calc(100% - 12px - var(--o,0)*26px);background:var(--win);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh);overflow:hidden}
+.win{pointer-events:auto;position:absolute;display:none;flex-direction:column;left:calc(8px + var(--o,0)*26px);top:calc(var(--o,0)*26px);width:min(1350px,calc(100% - 16px - var(--o,0)*26px));height:auto;max-height:calc(100% - 12px - var(--o,0)*26px);background:var(--win);backdrop-filter:blur(30px) saturate(1.5);-webkit-backdrop-filter:blur(30px) saturate(1.5);border:1px solid var(--bd);border-radius:12px;box-shadow:var(--sh);overflow:hidden}
 .win.open{display:flex}.win.mini{display:none!important}
 .win.max{left:0;top:0;width:100%;height:auto;max-height:100%}
 .win:not(.act) .tb{opacity:.8}
@@ -1723,38 +1723,38 @@ dialog::backdrop{animation:spFade .25s ease}
 
 /* ===== Más grande en general (2.ª vuelta) ===== */
 @media (min-width:761px){
-.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,clamp(220px,24cqi,340px)),100%),1fr));gap:clamp(14px,1.8cqi,20px)}
-.win .vg{grid-template-columns:repeat(auto-fill,minmax(clamp(300px,34cqi,420px),1fr));gap:20px}
-.win .fo b{font-size:clamp(1.05rem,1.9cqi,1.25rem)}
-.win .th.doc{font-size:clamp(76px,10cqi,120px)}
-.win #fl-dedicatorias .fo b{font-size:clamp(1.15rem,2.1cqi,1.4rem)}
-.win .th.vd .pl{width:76px;height:76px;font-size:38px}
-.win .env{width:min(560px,85cqi)}
-.win .seal{width:74px;height:74px;font-size:36px}
-.win h2{font-size:clamp(1.8rem,4cqi,2.5rem)}
-.win .mu{font-size:1.2rem}
-.win .cat{font-size:clamp(1rem,2.1cqi,1.15rem);padding:10px 22px}
-.win .stb{font-size:1rem}
-.win .tt{font-size:1.05rem}
-.win .tb{min-height:48px}
-.win .wc button{width:56px}
-.win .note{font-size:1.15rem}
-.win .note p{font-size:1.25rem}
+.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,clamp(165px,18cqi,255px)),100%),1fr));gap:clamp(10px,1.4cqi,15px)}
+.win .vg{grid-template-columns:repeat(auto-fill,minmax(clamp(225px,25.5cqi,315px),1fr));gap:15px}
+.win .fo b{font-size:clamp(.8rem,1.45cqi,.95rem)}
+.win .th.doc{font-size:clamp(57px,7.5cqi,90px)}
+.win #fl-dedicatorias .fo b{font-size:clamp(.87rem,1.6cqi,1.05rem)}
+.win .th.vd .pl{width:57px;height:57px;font-size:29px}
+.win .env{width:min(420px,64cqi)}
+.win .seal{width:56px;height:56px;font-size:27px}
+.win h2{font-size:clamp(1.35rem,3cqi,1.9rem)}
+.win .mu{font-size:.9rem}
+.win .cat{font-size:clamp(.75rem,1.6cqi,.86rem);padding:8px 16px}
+.win .stb{font-size:.75rem}
+.win .tt{font-size:.8rem}
+.win .tb{min-height:36px}
+.win .wc button{width:42px}
+.win .note{font-size:.86rem}
+.win .note p{font-size:.94rem}
 .di{width:120px;font-size:.95rem}
 .ap.lg{width:76px;height:76px;font-size:38px}
 .ti{width:56px;height:50px;font-size:26px}
 }
 @container win (min-width:900px){
-.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,320px),100%),1fr))}
+.win .fl{grid-template-columns:repeat(auto-fit,minmax(min(var(--cell,240px),100%),1fr))}
 }
 @media (max-width:760px){
-.fl{gap:12px}
-.fo b{font-size:1.1rem}
-.th.doc{font-size:76px}
-#fl-dedicatorias .fo b{font-size:1.2rem}
-.cat{font-size:1.05rem;padding:11px 18px}
-.win h2{font-size:1.9rem}
-.mu{font-size:1.1rem}
+.fl{gap:9px}
+.fo b{font-size:.83rem}
+.th.doc{font-size:57px}
+#fl-dedicatorias .fo b{font-size:.9rem}
+.cat{font-size:.79rem;padding:8px 14px}
+.win h2{font-size:1.43rem}
+.mu{font-size:.83rem}
 .di{width:92px;font-size:.9rem}
 .ap.lg{width:68px;height:68px;font-size:34px}
 }
@@ -1940,11 +1940,11 @@ function foc(id){cur=id;F[id].style.zIndex=++z;sync()}
 function hsh(h){try{history.replaceState(null,"",h?"#"+h:location.pathname+location.search)}catch(e){}}
 function desk(){W.forEach(([id])=>{if(F[id].classList.contains("open")){ghostOut(id,"min");F[id].classList.add("mini")}});cur=null;sync();hsh("")}
 /* Ajusta el ancho de cada ventana a lo que contiene (sin espacio vacío a los lados). Si la persona la redimensiona a mano, se respeta su tamaño. */
-const CELL={fotos:320,videos:400,dedicatorias:280};
+const CELL={fotos:240,videos:300,dedicatorias:210};
 function fitWin(id){const w=F[id];if(!w||!CELL[id])return;
 if(innerWidth<=760||w.classList.contains("sized")){w.style.removeProperty("--cell");if(innerWidth<=760&&!w.classList.contains("sized"))w.style.removeProperty("width");return}
-const cell=CELL[id],gap=18,pad=32,n=document.querySelectorAll("#fl-"+id+" .fo").length,o=+(w.style.getPropertyValue("--o")||0),
-area=w.parentElement.clientWidth,maxW=Math.max(320,Math.min(1800,area-16-o*26)),
+const cell=CELL[id],gap=14,pad=24,n=document.querySelectorAll("#fl-"+id+" .fo").length,o=+(w.style.getPropertyValue("--o")||0),
+area=w.parentElement.clientWidth,maxW=Math.max(320,Math.min(1350,area-16-o*26)),
 fit=Math.max(1,Math.floor((maxW-2*pad-2+gap)/(cell+gap))),cols=n?Math.min(n,fit):0;
 let W=cols?cols*cell+(cols-1)*gap+2*pad+2:420;W=Math.min(maxW,Math.max(380,W));
 w.style.setProperty("--cell",cell+"px");w.style.width=W+"px"}

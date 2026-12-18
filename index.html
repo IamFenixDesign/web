@@ -1645,6 +1645,55 @@ dialog::backdrop{animation:spFade .25s ease}
 }
 </style>
 
+<style id="ios-home-screen-safe-area-fix-2026-12-18">
+/* iOS instalada: el espacio bajo la navegación es el safe area del sistema,
+   no una segunda barra ni una franja decorativa. Se integra al fondo del dock. */
+#ios-bottom-chrome{display:none!important}
+@media (max-width:760px) and (hover:none) and (pointer:coarse){
+  html.sa .desk{
+    padding-bottom:0!important;
+    grid-template-rows:minmax(0,1fr) calc(49px + env(safe-area-inset-bottom,0px))!important;
+  }
+  html.sa .tk{
+    position:relative!important;
+    inset:auto!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    width:100%!important;
+    height:calc(49px + env(safe-area-inset-bottom,0px))!important;
+    min-height:calc(49px + env(safe-area-inset-bottom,0px))!important;
+    box-sizing:border-box!important;
+    margin:0!important;
+    padding:0 8px env(safe-area-inset-bottom,0px)!important;
+    display:flex!important;
+    align-items:center!important;
+    justify-content:space-around!important;
+    gap:0!important;
+    border:0!important;
+    border-top:1px solid var(--bd)!important;
+    border-radius:0!important;
+    background:var(--pwa-chrome)!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    overflow:visible!important;
+  }
+  html.sa .tk::before,html.sa .tk::after{display:none!important;content:none!important}
+  html.sa .ti{
+    flex:1 1 0!important;
+    width:auto!important;
+    max-width:84px!important;
+    height:48px!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+  }
+}
+</style>
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite" aria-label="Cargando"><div class="bcake"><svg viewBox="0 20 220 210" aria-hidden="true">

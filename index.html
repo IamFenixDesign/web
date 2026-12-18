@@ -1574,6 +1574,77 @@ dialog::backdrop{animation:spFade .25s ease}
   .music-card,.music-toggle,.ti,#settings-btn,.settings-card{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 </style>
+
+<style id="ios-facebook-bottom-final-fix-2026-12-18">
+/* Corrección definitiva: barra inferior continua estilo Facebook iOS.
+   Este bloque va al final para anular las reglas antiguas del dock flotante. */
+#ios-bottom-chrome{display:none!important}
+@media screen and (max-width:760px) and (hover:none) and (pointer:coarse){
+  .desk{
+    grid-template-rows:minmax(0,1fr) calc(49px + env(safe-area-inset-bottom,0px))!important;
+    padding-bottom:0!important;
+    overflow:hidden!important;
+  }
+  .area{min-height:0!important;overflow:hidden!important}
+  .tk{
+    grid-row:2!important;
+    position:relative!important;
+    inset:auto!important;
+    align-self:stretch!important;
+    justify-self:stretch!important;
+    display:flex!important;
+    width:calc(100% + env(safe-area-inset-left,0px) + env(safe-area-inset-right,0px))!important;
+    min-width:0!important;
+    height:calc(49px + env(safe-area-inset-bottom,0px))!important;
+    min-height:calc(49px + env(safe-area-inset-bottom,0px))!important;
+    max-height:none!important;
+    box-sizing:border-box!important;
+    margin:0 0 0 calc(0px - env(safe-area-inset-left,0px))!important;
+    padding:0 8px env(safe-area-inset-bottom,0px)!important;
+    gap:0!important;
+    justify-content:space-around!important;
+    align-items:center!important;
+    border:0!important;
+    border-top:1px solid var(--bd)!important;
+    border-radius:0!important;
+    background:var(--pwa-chrome)!important;
+    background-image:none!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    transform:none!important;
+    overflow:visible!important;
+  }
+  .tk::before,.tk::after{display:none!important;content:none!important}
+  .tk .ti{
+    position:relative!important;
+    display:flex!important;
+    flex:1 1 0!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:auto!important;
+    min-width:0!important;
+    max-width:none!important;
+    height:48px!important;
+    min-height:48px!important;
+    max-height:48px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    box-shadow:none!important;
+    transform:none!important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .tk .ti .ap{display:flex!important;align-items:center!important;justify-content:center!important;width:100%!important;height:100%!important;transform:none!important}
+  .tk .ti .ap .ic{display:block!important;width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important}
+  .tk .ti.act,.tk .ti.run,.tk .ti:active,.tk .ti:hover{background:transparent!important;box-shadow:none!important}
+  .tk .ti.run::after{display:block!important;bottom:3px!important;width:4px!important;height:4px!important;border-radius:50%!important}
+  .tk .ti.act::after{display:block!important;bottom:2px!important;width:16px!important;height:3px!important;border-radius:99px!important;background:var(--acc)!important}
+}
+</style>
+
 </head>
 <body>
 <div id="boot" role="status" aria-live="polite" aria-label="Cargando"><div class="bcake"><svg viewBox="0 20 220 210" aria-hidden="true">

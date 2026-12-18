@@ -1335,6 +1335,61 @@ dialog::backdrop{animation:spFade .25s ease}
 :root[data-design="win11"] .music-card~.volpop,:root[data-design="macos"] .music-card~.volpop,:root[data-design="glass"] .music-card~.volpop,:root[data-design="material"] .music-card~.volpop{color:var(--mp-text)}
 @media(max-width:430px){.music-card{width:calc(100% - 20px);gap:11px;padding:11px 12px}.music-card .music-toggle{--d:62px;width:var(--d);height:var(--d)}.music-card .mp-main>b{font-size:.94rem}}
 
+
+
+/* iOS PWA — barra inferior nativa al estilo Facebook: superficie continua + safe area. */
+#ios-bottom-chrome{display:none!important}
+@media (max-width:760px) and (hover:none) and (pointer:coarse){
+  .desk{
+    grid-template-rows:minmax(0,1fr) calc(49px + env(safe-area-inset-bottom,0px))!important;
+    padding-bottom:0!important;
+  }
+  .tk{
+    position:relative!important;
+    inset:auto!important;
+    justify-self:stretch!important;
+    align-self:stretch!important;
+    display:flex!important;
+    width:100%!important;
+    min-width:0!important;
+    height:calc(49px + env(safe-area-inset-bottom,0px))!important;
+    min-height:calc(49px + env(safe-area-inset-bottom,0px))!important;
+    box-sizing:border-box!important;
+    margin:0!important;
+    padding:0 8px env(safe-area-inset-bottom,0px)!important;
+    gap:0!important;
+    justify-content:space-around!important;
+    align-items:center!important;
+    border:0!important;
+    border-top:1px solid var(--bd)!important;
+    border-radius:0!important;
+    background:var(--pwa-chrome)!important;
+    box-shadow:none!important;
+    -webkit-backdrop-filter:none!important;
+    backdrop-filter:none!important;
+    overflow:visible!important;
+  }
+  .tk::before,.tk::after{display:none!important;content:none!important}
+  .ti{
+    flex:1 1 0!important;
+    width:auto!important;
+    max-width:84px!important;
+    height:48px!important;
+    min-height:48px!important;
+    margin:0!important;
+    padding:0!important;
+    border:0!important;
+    border-radius:0!important;
+    background:transparent!important;
+    color:var(--mu)!important;
+    box-shadow:none!important;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .ti.act{color:var(--acc)!important;background:transparent!important}
+  .ti.run::after,.ti.act::after{display:none!important;content:none!important}
+  .ti:hover,.ti:active{background:transparent!important}
+}
+
 </style>
 
 <style id="theme-bug-fixes-2026-12-17">

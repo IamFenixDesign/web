@@ -258,6 +258,12 @@ dialog video{display:block;width:100%;max-height:70vh;background:#000}
 .cat{flex:none;display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border-radius:99px;border:1px solid var(--bd);background:var(--tab);color:var(--tx);font-size:.84rem;font-weight:600;white-space:nowrap;cursor:pointer;transition:background .15s,border-color .15s}
 .cat:hover{border-color:var(--acc)}.cat .ic{font-size:16px;color:var(--acc)}.cat small{opacity:.7;font-weight:500;font-size:.78rem}
 .cat.on{background:var(--acc);border-color:var(--acc);color:#fff}.cat.on .ic{color:inherit}
+/* Todas las carpetas con el mismo tamaño (ancho fijo; los nombres largos se recortan con …) */
+.cats{--cat-w:160px}
+.cat{box-sizing:border-box;width:var(--cat-w);height:34px;justify-content:center;padding-left:10px;padding-right:10px}
+.cat .ic{flex:none}.cat small{flex:none}
+.cat span{min-width:0;overflow:hidden;text-overflow:ellipsis}
+@media (max-width:760px){.cats{--cat-w:176px}.cat{height:38px}}
 .cg{grid-column:1/-1;display:flex;align-items:center;gap:8px;width:100%;margin:14px 0 2px;padding:0 2px 8px;border:0;border-bottom:1px solid var(--bd);border-radius:0;background:transparent;color:var(--tx);font-size:1rem;font-weight:700;text-align:left;cursor:pointer}
 .cg:first-child{margin-top:0}.cg .ic{font-size:20px;color:var(--acc)}.cg small{color:var(--mu);font-weight:500;font-size:.8rem}.cg:hover span{color:var(--acc)}
 .stb{margin-top:16px;padding-top:10px;border-top:1px solid var(--bd);font-size:.78rem;color:var(--mu)}

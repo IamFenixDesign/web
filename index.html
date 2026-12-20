@@ -579,12 +579,12 @@ body::after{background-image:radial-gradient(3.5px 3.5px at 59% 74%,rgba(255,255
 :root[data-theme="dark"] .home .ht .sub,:root[data-theme="dark"] .home .ht .cdl,:root[data-theme="dark"] .home .wish{text-shadow:0 1px 3px rgba(0,0,20,.6)}
 
 /* Ajustes superiores */
-#settings-btn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:45;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:13px;background:linear-gradient(135deg,#a3aecb,#59647f);color:#fff;font-size:23px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .18s,box-shadow .18s,filter .18s;-webkit-tap-highlight-color:transparent}
-#settings-btn .ic{display:block;font-size:inherit;filter:drop-shadow(0 1px 1px rgba(0,0,0,.28));transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
-#settings-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.5);filter:brightness(1.06)}
+#settings-btn,#gifts-btn{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:16px;z-index:45;width:44px;height:44px;padding:0;display:grid;place-items:center;border:0;border-radius:13px;background:linear-gradient(135deg,#a3aecb,#59647f);color:#fff;font-size:23px;cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.45);transition:transform .18s,box-shadow .18s,filter .18s;-webkit-tap-highlight-color:transparent}
+#settings-btn .ic,#gifts-btn .ic{display:block;font-size:inherit;filter:drop-shadow(0 1px 1px rgba(0,0,0,.28));transition:transform .45s cubic-bezier(.3,1.3,.5,1)}
+#settings-btn:hover,#gifts-btn:hover{transform:translateY(-2px);box-shadow:0 8px 18px rgba(0,0,0,.36),inset 0 1px 0 rgba(255,255,255,.5);filter:brightness(1.06)}
 #settings-btn:hover .ic{transform:rotate(60deg)}
-#settings-btn:active{transform:scale(.94)}
-#settings-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
+#settings-btn:active,#gifts-btn:active{transform:scale(.94)}
+#settings-btn:focus-visible,#gifts-btn:focus-visible{outline:2px solid #fff;outline-offset:3px}
 #settings-panel{position:fixed;inset:0;z-index:90;display:flex;justify-content:flex-end;align-items:flex-start;padding:68px 18px 18px;background:var(--ov);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
 #settings-panel[hidden]{display:none}
 .settings-card{width:min(390px,100%);max-height:calc(100dvh - 36px);overflow-y:auto;padding:20px;background:var(--pane);color:var(--tx);border:1px solid var(--bd);border-radius:18px;box-shadow:var(--sh)}
@@ -861,32 +861,32 @@ html.nocarta [data-o=carta],html.nocarta #w-carta{display:none!important}
 :root[data-design="win11"] .ap.sm{width:20px;height:20px;font-size:18px}
 :root[data-design="win11"] .ap .ic{color:var(--c)!important;filter:none;stroke-width:1.6}
 :root[data-design="win11"] .ap .ic rect,:root[data-design="win11"] .ap .ic circle,:root[data-design="win11"] .ap .ic path:only-child{fill:color-mix(in srgb,var(--c) 24%,transparent)}
-:root[data-design="win11"] #settings-btn{width:40px;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.3);font-size:21px}
-:root[data-design="win11"] #settings-btn .ic{stroke-width:1.6;filter:none}
-:root[data-design="win11"] #settings-btn:hover{transform:none;box-shadow:0 4px 12px rgba(0,0,0,.34)}
+:root[data-design="win11"] #settings-btn,:root[data-design="win11"] #gifts-btn{width:40px;height:40px;border-radius:8px;border:1px solid rgba(255,255,255,.28);box-shadow:0 2px 8px rgba(0,0,0,.3);font-size:21px}
+:root[data-design="win11"] #settings-btn .ic,:root[data-design="win11"] #gifts-btn .ic{stroke-width:1.6;filter:none}
+:root[data-design="win11"] #settings-btn:hover,:root[data-design="win11"] #gifts-btn:hover{transform:none;box-shadow:0 4px 12px rgba(0,0,0,.34)}
 
 /* macOS: baldosas "squircle" con brillo superior, anillo fino y sombra */
 :root[data-design="macos"] .ap{border-radius:22.4%;background:linear-gradient(180deg,rgba(255,255,255,.32),rgba(255,255,255,0) 52%),var(--g);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 2px 5px rgba(0,0,0,.3),inset 0 .5px 0 rgba(255,255,255,.65)}
 :root[data-design="macos"] .ap .ic{stroke-width:1.8;filter:drop-shadow(0 1px 1px rgba(0,0,0,.3))}
-:root[data-design="macos"] #settings-btn{width:46px;height:46px;border-radius:22.4%;background:linear-gradient(180deg,#eceef2,#a6abb6);color:#4a505c;box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 3px 9px rgba(0,0,0,.32),inset 0 .5px 0 #fff}
-:root[data-design="macos"] #settings-btn .ic{stroke-width:1.8;filter:drop-shadow(0 1px 0 rgba(255,255,255,.75))}
-:root[data-design="macos"] #settings-btn:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.36),inset 0 .5px 0 #fff}
+:root[data-design="macos"] #settings-btn,:root[data-design="macos"] #gifts-btn{width:46px;height:46px;border-radius:22.4%;background:linear-gradient(180deg,#eceef2,#a6abb6);color:#4a505c;box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 3px 9px rgba(0,0,0,.32),inset 0 .5px 0 #fff}
+:root[data-design="macos"] #settings-btn .ic,:root[data-design="macos"] #gifts-btn .ic{stroke-width:1.8;filter:drop-shadow(0 1px 0 rgba(255,255,255,.75))}
+:root[data-design="macos"] #settings-btn:hover,:root[data-design="macos"] #gifts-btn:hover{transform:translateY(-3px) scale(1.08);box-shadow:0 0 0 .5px rgba(0,0,0,.3),0 8px 16px rgba(0,0,0,.36),inset 0 .5px 0 #fff}
 
 /* Liquid Glass: baldosas de vidrio con brillo especular y borde luminoso */
 :root[data-design="glass"] .ap{border-radius:30%;background:radial-gradient(130% 100% at 25% -10%,rgba(255,255,255,.62),rgba(255,255,255,0) 56%),radial-gradient(90% 70% at 80% 112%,rgba(255,255,255,.3),rgba(255,255,255,0) 62%),var(--g);box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -3px 6px rgba(255,255,255,.22),0 6px 14px rgba(30,10,90,.3)}
 :root[data-design="glass"] .ap.sm{box-shadow:inset 0 0 0 1px rgba(255,255,255,.42),inset 0 1px 1px rgba(255,255,255,.95),0 3px 8px rgba(30,10,90,.25)}
 :root[data-design="glass"] .ap .ic{stroke-width:1.6;filter:drop-shadow(0 1px 3px rgba(0,0,0,.28))}
-:root[data-design="glass"] #settings-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.1)),rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(2);-webkit-backdrop-filter:blur(18px) saturate(2);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(255,255,255,.22),0 8px 22px rgba(30,10,90,.35)}
-:root[data-design="glass"][data-theme="dark"] #settings-btn{border-color:rgba(255,255,255,.38);background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.04)),rgba(20,16,50,.3)}
-:root[data-design="glass"] #settings-btn .ic{stroke-width:1.6;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
-:root[data-design="glass"] #settings-btn:hover{transform:translateY(-2px) scale(1.05);filter:none;box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 6px rgba(255,255,255,.28),0 12px 26px rgba(30,10,90,.4)}
+:root[data-design="glass"] #settings-btn,:root[data-design="glass"] #gifts-btn{width:48px;height:48px;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:linear-gradient(135deg,rgba(255,255,255,.5),rgba(255,255,255,.1)),rgba(255,255,255,.14);backdrop-filter:blur(18px) saturate(2);-webkit-backdrop-filter:blur(18px) saturate(2);box-shadow:inset 0 1.5px 1px rgba(255,255,255,.95),inset 0 -2px 6px rgba(255,255,255,.22),0 8px 22px rgba(30,10,90,.35)}
+:root[data-design="glass"][data-theme="dark"] #settings-btn,:root[data-design="glass"][data-theme="dark"] #gifts-btn{border-color:rgba(255,255,255,.38);background:linear-gradient(135deg,rgba(255,255,255,.26),rgba(255,255,255,.04)),rgba(20,16,50,.3)}
+:root[data-design="glass"] #settings-btn .ic,:root[data-design="glass"] #gifts-btn .ic{stroke-width:1.6;filter:drop-shadow(0 1px 3px rgba(0,0,0,.35))}
+:root[data-design="glass"] #settings-btn:hover,:root[data-design="glass"] #gifts-btn:hover{transform:translateY(-2px) scale(1.05);filter:none;box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 6px rgba(255,255,255,.28),0 12px 26px rgba(30,10,90,.4)}
 
 /* Material Design: glifos monocromos más gruesos, contenedores tonales y botón FAB */
 :root[data-design="material"] .ap .ic{stroke-width:2}
-:root[data-design="material"] #settings-btn{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--acc) 26%,#fff);color:color-mix(in srgb,var(--acc) 72%,#000);box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);font-size:24px}
-:root[data-design="material"][data-theme="dark"] #settings-btn{background:color-mix(in srgb,var(--acc) 42%,#1d1b20);color:color-mix(in srgb,var(--acc) 28%,#fff)}
-:root[data-design="material"] #settings-btn .ic{stroke-width:2;filter:none}
-:root[data-design="material"] #settings-btn:hover{transform:none;filter:brightness(1.06);box-shadow:0 1px 3px rgba(0,0,0,.3),0 6px 10px 4px rgba(0,0,0,.18)}
+:root[data-design="material"] #settings-btn,:root[data-design="material"] #gifts-btn{width:52px;height:52px;border-radius:16px;background:color-mix(in srgb,var(--acc) 26%,#fff);color:color-mix(in srgb,var(--acc) 72%,#000);box-shadow:0 1px 3px rgba(0,0,0,.3),0 4px 8px 3px rgba(0,0,0,.15);font-size:24px}
+:root[data-design="material"][data-theme="dark"] #settings-btn,:root[data-design="material"][data-theme="dark"] #gifts-btn{background:color-mix(in srgb,var(--acc) 42%,#1d1b20);color:color-mix(in srgb,var(--acc) 28%,#fff)}
+:root[data-design="material"] #settings-btn .ic,:root[data-design="material"] #gifts-btn .ic{stroke-width:2;filter:none}
+:root[data-design="material"] #settings-btn:hover,:root[data-design="material"] #gifts-btn:hover{transform:none;filter:brightness(1.06);box-shadow:0 1px 3px rgba(0,0,0,.3),0 6px 10px 4px rgba(0,0,0,.18)}
 
 
 /* Glifo propio para cada lenguaje visual; también responde al modo claro/oscuro. */
@@ -895,14 +895,14 @@ html.nocarta [data-o=carta],html.nocarta #w-carta{display:none!important}
 :root[data-design="macos"] #settings-btn .glyph-macos,
 :root[data-design="glass"] #settings-btn .glyph-glass,
 :root[data-design="material"] #settings-btn .glyph-material{display:block}
-:root[data-design="win11"] #settings-btn{color:var(--acc);background:color-mix(in srgb,var(--pane) 88%,var(--acc) 12%);border-color:var(--bd)}
-:root[data-design="win11"][data-theme="dark"] #settings-btn{box-shadow:0 2px 9px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.1)}
-:root[data-design="macos"] #settings-btn{color:#50545d}
-:root[data-design="macos"][data-theme="dark"] #settings-btn{background:linear-gradient(180deg,#55565d,#292a30);color:#f4f4f6;box-shadow:0 0 0 .5px rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.48),inset 0 .5px 0 rgba(255,255,255,.3)}
-:root[data-design="glass"] #settings-btn{color:var(--acc)}
-:root[data-design="glass"][data-theme="dark"] #settings-btn{color:#fff;text-shadow:0 0 8px color-mix(in srgb,var(--acc) 70%,white)}
+:root[data-design="win11"] #settings-btn,:root[data-design="win11"] #gifts-btn{color:var(--acc);background:color-mix(in srgb,var(--pane) 88%,var(--acc) 12%);border-color:var(--bd)}
+:root[data-design="win11"][data-theme="dark"] #settings-btn,:root[data-design="win11"][data-theme="dark"] #gifts-btn{box-shadow:0 2px 9px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.1)}
+:root[data-design="macos"] #settings-btn,:root[data-design="macos"] #gifts-btn{color:#50545d}
+:root[data-design="macos"][data-theme="dark"] #settings-btn,:root[data-design="macos"][data-theme="dark"] #gifts-btn{background:linear-gradient(180deg,#55565d,#292a30);color:#f4f4f6;box-shadow:0 0 0 .5px rgba(255,255,255,.22),0 4px 10px rgba(0,0,0,.48),inset 0 .5px 0 rgba(255,255,255,.3)}
+:root[data-design="glass"] #settings-btn,:root[data-design="glass"] #gifts-btn{color:var(--acc)}
+:root[data-design="glass"][data-theme="dark"] #settings-btn,:root[data-design="glass"][data-theme="dark"] #gifts-btn{color:#fff;text-shadow:0 0 8px color-mix(in srgb,var(--acc) 70%,white)}
 :root[data-design="material"] #settings-btn .glyph-material{width:25px;height:25px}
-:root[data-design="material"]:not([data-theme="dark"]) #settings-btn{color:color-mix(in srgb,var(--acc) 82%,#241a35)}
+:root[data-design="material"]:not([data-theme="dark"]) #settings-btn,:root[data-design="material"]:not([data-theme="dark"]) #gifts-btn{color:color-mix(in srgb,var(--acc) 82%,#241a35)}
 
 /* ===== Liquid Glass: cómo se marca lo abierto y lo activo ===== */
 /* Abierta (segundo plano): punto luminoso bajo el ícono */
@@ -1257,11 +1257,11 @@ dialog::backdrop{animation:spFade .25s ease}
 :root[data-design="material"][data-theme="dark"] .dd-btn{background:#292530;border-color:#494450;color:var(--tx)}
 :root[data-design="material"][data-theme="dark"] .dd-menu{background:#292530;border-color:#494450}
 :root[data-design="material"][data-theme="dark"] .dd-opt.on{background:#403849;color:#e4d7f8}
-:root[data-design="material"][data-theme="dark"] #settings-btn{
+:root[data-design="material"][data-theme="dark"] #settings-btn,:root[data-design="material"][data-theme="dark"] #gifts-btn{
   background:#38313f;color:#e4d7f8;border:1px solid #51465c;
   box-shadow:0 3px 10px rgba(0,0,0,.32)
 }
-:root[data-design="material"][data-theme="dark"] #settings-btn:hover{background:#494052}
+:root[data-design="material"][data-theme="dark"] #settings-btn:hover,:root[data-design="material"][data-theme="dark"] #gifts-btn:hover{background:#494052}
 :root[data-design="material"][data-theme="dark"] .music-card{
   background:#292530;border:1px solid #494450;color:#f1edf5;
   box-shadow:0 8px 24px rgba(0,0,0,.28)
@@ -1405,7 +1405,7 @@ dialog::backdrop{animation:spFade .25s ease}
 :root[data-design="material"][data-theme="dark"] .ti.act .ap .ic{color:#fff!important;opacity:1;filter:drop-shadow(0 1px 2px rgba(0,0,0,.35));}
 
 /* FIX 2 — Liquid Glass claro: engranaje con contraste y contorno nítido */
-:root[data-design="glass"]:not([data-theme="dark"]) #settings-btn{
+:root[data-design="glass"]:not([data-theme="dark"]) #settings-btn,:root[data-design="glass"]:not([data-theme="dark"]) #gifts-btn{
   color:#30245f!important;
   border:1px solid rgba(255,255,255,.92);
   background:linear-gradient(145deg,rgba(255,255,255,.88),rgba(235,229,255,.52) 55%,rgba(202,190,255,.32));
@@ -1414,7 +1414,7 @@ dialog::backdrop{animation:spFade .25s ease}
 :root[data-design="glass"]:not([data-theme="dark"]) #settings-btn .glyph-glass{
   color:#30245f;stroke:#30245f;stroke-width:1.9;filter:drop-shadow(0 1px 1px rgba(255,255,255,.9));
 }
-:root[data-design="glass"]:not([data-theme="dark"]) #settings-btn:hover{
+:root[data-design="glass"]:not([data-theme="dark"]) #settings-btn:hover,:root[data-design="glass"]:not([data-theme="dark"]) #gifts-btn:hover{
   transform:translateY(-1px) scale(1.035);
   box-shadow:inset 0 1.5px 1px #fff,inset 0 -2px 7px rgba(104,82,170,.14),0 9px 22px rgba(57,37,112,.26);
 }
@@ -1492,8 +1492,8 @@ dialog::backdrop{animation:spFade .25s ease}
   .tray{display:none!important}
 
   /* Ajustes como hoja inferior nativa, evitando choques con el botón de cerrar. */
-  #settings-btn{top:auto;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:80;width:46px;height:46px;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35)}
-  #settings-btn:hover{transform:none;filter:none}
+  #settings-btn,  #gifts-btn{top:auto;right:14px;bottom:calc(82px + env(safe-area-inset-bottom,0px));z-index:80;width:46px;height:46px;border-radius:16px;box-shadow:0 8px 22px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.35)}
+  #settings-btn:hover,  #gifts-btn:hover{transform:none;filter:none}
   #settings-btn:hover .ic{transform:none}
   #settings-panel{align-items:flex-end;justify-content:center;padding:env(safe-area-inset-top,12px) 10px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(8,6,20,.42);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
   .settings-card{width:100%;max-width:520px;max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 20px);padding:18px 18px calc(20px + env(safe-area-inset-bottom,0px));border-radius:26px 26px 18px 18px;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;box-shadow:0 18px 55px rgba(0,0,0,.28)}
@@ -1577,7 +1577,7 @@ dialog::backdrop{animation:spFade .25s ease}
 }
 
 @media (prefers-reduced-motion:reduce){
-  .music-card,.music-toggle,.ti,#settings-btn,.settings-card{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+  .music-card,.music-toggle,.ti,#settings-btn,#gifts-btn,.settings-card{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
 }
 </style>
 
@@ -1699,6 +1699,48 @@ dialog::backdrop{animation:spFade .25s ease}
     box-shadow:none!important;
   }
 }
+
+/* ===== Todas las apps abiertas tienen el mismo tamaño (escritorio) ===== */
+@media (min-width:761px){
+.win:not(.max):not(.sized){width:min(900px,calc(100% - 140px));height:min(600px,calc(100% - 120px));max-height:none}
+.win:not(.max):not(.sized) .pane{flex:1 1 0%;min-height:0}
+}
+
+/* ===== Botón Regalos (al lado de Ajustes; comparte el diseño de #settings-btn en todos los temas) ===== */
+#gifts-btn{right:70px}
+#gifts-btn svg{display:block;flex:none}
+#gifts-btn .ic{width:23px;height:23px}
+:root[data-design="material"] #gifts-btn .ic{width:25px;height:25px}
+:root:root:root:root[data-theme="dark"] #gifts-btn{color:#fff!important}
+:root:root:root:root:not([data-theme="dark"]) #gifts-btn{color:#000!important}
+@media (min-width:761px){
+:root[data-design="win11"] #gifts-btn{right:66px}
+:root[data-design="macos"] #gifts-btn{right:72px}
+:root[data-design="glass"] #gifts-btn{right:74px}
+:root[data-design="material"] #gifts-btn{right:78px}
+}
+#gifts-menu{position:fixed;z-index:46;right:16px;top:calc(14px + 44px + 8px + env(safe-area-inset-top,0px));min-width:230px;max-width:calc(100vw - 24px);padding:6px;display:grid;gap:2px;background:var(--pane);color:var(--tx);border:1px solid var(--bd);border-radius:13px;box-shadow:0 14px 34px rgba(0,0,0,.32);backdrop-filter:blur(26px) saturate(1.6);-webkit-backdrop-filter:blur(26px) saturate(1.6);animation:ddin .16s ease-out}
+#gifts-menu[hidden]{display:none}
+#gifts-menu button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;border-radius:9px;background:transparent;color:var(--tx);font:inherit;font-weight:600;text-align:left;cursor:pointer}
+#gifts-menu button.locked{opacity:.65;cursor:default}
+#gifts-menu button.locked:hover{background:transparent}
+#gifts-menu button:hover,#gifts-menu button:focus-visible{background:var(--tab);outline:0}
+:root[data-design="glass"] #gifts-menu{border-radius:20px;background:var(--win)}
+@media(max-width:760px){
+#gifts-btn{top:auto;right:68px;bottom:calc(66px + env(safe-area-inset-bottom,0px));z-index:80}
+#gifts-menu{top:auto;right:12px;bottom:calc(66px + 44px + 8px + env(safe-area-inset-bottom,0px));z-index:81}
+}
+@media (max-width:760px) and (hover:none) and (pointer:coarse){
+#gifts-btn{right:72px;bottom:calc(82px + env(safe-area-inset-bottom,0px))}
+#gifts-menu{right:14px;bottom:calc(82px + 46px + 8px + env(safe-area-inset-bottom,0px))}
+}
+/* Regalo 1: Kakashi */
+#gk{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:20px;background:rgba(6,6,22,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);animation:up .3s ease}
+#gk[hidden]{display:none}
+#gk .gkc{position:relative;width:min(380px,100%);padding:26px 20px 22px;border-radius:20px;background:var(--pane);color:var(--tx);border:1px solid var(--bd);text-align:center;box-shadow:0 24px 70px rgba(0,0,0,.55)}
+#gk .gkk{margin:0 0 12px;font-size:.74rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--acc)}
+#gk img{display:block;max-width:100%;max-height:min(340px,52vh);margin:0 auto;border-radius:12px;object-fit:contain}
+#gk .gkx{padding:0;position:absolute;top:8px;right:8px;width:34px;height:34px;border:0;border-radius:50%;background:var(--tab);color:var(--tx);font-size:22px;line-height:1;display:grid;place-items:center;cursor:pointer}
 </style>
 </head>
 <body>
@@ -1720,6 +1762,9 @@ dialog::backdrop{animation:spFade .25s ease}
 <svg class="ic settings-glyph glyph-glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.8 13.8 5l2.8-.2 1.1 2.6 2.5 1.3-.5 2.8 1.4 2.4-1.9 2.1-.2 2.8-2.7.8-1.6 2.3-2.7-.9-2.7.9-1.6-2.3-2.7-.8-.2-2.8-1.9-2.1 1.4-2.4-.5-2.8 2.5-1.3 1.1-2.6 2.8.2z"/><circle cx="12" cy="12" r="3.2"/><path d="m19 2 .5 1.5L21 4l-1.5.5L19 6l-.5-1.5L17 4l1.5-.5z"/></svg>
 <svg class="ic settings-glyph glyph-material" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/><circle cx="8" cy="7" r="2.5" fill="var(--pane)"/><circle cx="16" cy="12" r="2.5" fill="var(--pane)"/><circle cx="10" cy="17" r="2.5" fill="var(--pane)"/></svg>
 </button>
+<button id="gifts-btn" type="button" aria-label="Regalos" aria-haspopup="menu" aria-expanded="false"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"/><path d="M12 8v13M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/><path d="M12 8C10 3 6 4.5 7.5 6.5 8.5 8 12 8 12 8zM12 8c2-5 6-3.5 4.5-1.5C15.5 8 12 8 12 8z"/></svg></button>
+<div id="gifts-menu" role="menu" aria-label="Regalos" hidden><button type="button" role="menuitem" data-gift="1">Regalo 1</button><button type="button" role="menuitem" data-gift="2" id="gift2" aria-disabled="true" class="locked">Regalo 2: Tienes que descubrir qué es</button></div>
+<div id="gk" hidden role="dialog" aria-modal="true" aria-label="Regalo 1"><div class="gkc"><button type="button" class="gkx" id="gkx" aria-label="Cerrar">&times;</button><p class="gkk">Regalo 1</p><img id="gki" alt="Funko Pop de Kakashi"></div></div>
 <div id="sb" aria-hidden="true"></div>
 <div id="ios-bottom-chrome" aria-hidden="true"></div>
 <div id="settings-panel" hidden role="dialog" aria-modal="true" aria-labelledby="settings-title"><div class="settings-card"><div class="settings-head"><h2 id="settings-title">Ajustes</h2><button class="settings-close" id="settings-close" type="button" aria-label="Cerrar"></button></div><span class="settings-label">Apariencia</span><div class="dd" id="dd-theme"><button class="dd-btn settings-choice" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Apariencia"><span class="dd-cur"></span><svg class="dd-ch" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu" role="listbox" hidden><button class="dd-opt" role="option" data-mode="dark" type="button">Oscuro</button><button class="dd-opt" role="option" data-mode="light" type="button">Claro</button></div></div><span class="settings-label">Diseño</span><div class="dd" id="dd-design"><button class="dd-btn settings-choice" type="button" aria-haspopup="listbox" aria-expanded="false" aria-label="Diseño"><span class="dd-cur"></span><svg class="dd-ch" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><div class="dd-menu" role="listbox" hidden><button class="dd-opt" role="option" data-dz="win11" type="button"><span class="dz dz-win11"></span>Windows 11</button><button class="dd-opt" role="option" data-dz="macos" type="button"><span class="dz dz-macos"></span>macOS</button><button class="dd-opt" role="option" data-dz="glass" type="button"><span class="dz dz-glass"></span>Liquid Glass</button><button class="dd-opt" role="option" data-dz="material" type="button"><span class="dz dz-material"></span>Material Design</button></div></div><span class="settings-label">Color de acento</span><div class="settings-colors" id="settings-colors"><button class="settings-color" data-color="#8f73ff" style="background:#8f73ff" aria-label="Violeta"></button><button class="settings-color" data-color="#ff5fa2" style="background:#ff5fa2" aria-label="Rosa"></button><button class="settings-color" data-color="#2ec4ff" style="background:#2ec4ff" aria-label="Celeste"></button><button class="settings-color" data-color="#3ddc97" style="background:#3ddc97" aria-label="Verde"></button><button class="settings-color" data-color="#ff9f1c" style="background:#ff9f1c" aria-label="Naranja"></button><button class="settings-color" data-color="#e34b4b" style="background:#e34b4b" aria-label="Rojo"></button></div><div class="settings-credits-section"><span class="settings-label">Créditos</span><div class="settings-credits-content" id="settings-credits-content"><p>Gracias a todos los que participaron en este proyecto y en este regalo para Isa.</p></div></div></div></div>
@@ -1888,7 +1933,7 @@ const cell=CELL[id],gap=10,pad=28,n=document.querySelectorAll("#fl-"+id+" .fo").
 area=w.parentElement.clientWidth,maxW=Math.max(320,Math.min(960,area-16-o*26)),
 fit=Math.max(1,Math.floor((maxW-2*pad-2+gap)/(cell+gap))),cols=n?Math.min(n,fit):0;
 let W=cols?cols*cell+(cols-1)*gap+2*pad+2:420;W=Math.min(maxW,Math.max(380,W));
-w.style.setProperty("--cell",cell+"px");w.style.width=W+"px"}
+w.style.setProperty("--cell",cell+"px")}
 addEventListener("resize",()=>Object.keys(CELL).forEach(fitWin));
 /* ===== Movimiento por diseño: apertura, cierre, minimizar y lanzar apps ===== */
 const MO={
@@ -2257,9 +2302,23 @@ chk();setInterval(chk,1000)}
 {const vl=document.getElementById("vl"),vx=document.getElementById("vlx"),tg=document.querySelector(".vz");let n=0,tm=0,prev=null;
 const close=()=>{vl.hidden=true;if(prev&&prev.focus)prev.focus();prev=null};
 const open=()=>{prev=document.activeElement;vl.hidden=false;vx.focus();if(typeof fiesta==="function")fiesta(.5)};
-if(tg)tg.addEventListener("click",()=>{clearTimeout(tm);if(++n>=3){n=0;open();return}tm=setTimeout(()=>n=0,700)});
-vx.addEventListener("click",close);vl.addEventListener("click",e=>{if(e.target===vl)close()});
+if(tg)tg.addEventListener("click",()=>{clearTimeout(tm);if(++n>=3){n=0;if(window.__unlockGift2)window.__unlockGift2();open();return}tm=setTimeout(()=>n=0,700)});
+window.__openVale=open;vx.addEventListener("click",close);vl.addEventListener("click",e=>{if(e.target===vl)close()});
 addEventListener("keydown",e=>{if(e.key==="Escape"&&!vl.hidden){e.stopPropagation();close()}},true)}
+/* Regalos: desplegable junto a Ajustes. El Regalo 2 aparece solo después de tocar 3 veces la bandera de Venezuela */
+{const btn=document.getElementById("gifts-btn"),menu=document.getElementById("gifts-menu"),g2=document.getElementById("gift2"),gk=document.getElementById("gk"),gx=document.getElementById("gkx"),gi=document.getElementById("gki"),K="isa-regalo2";
+let un=false,prev=null;try{un=localStorage.getItem(K)==="1"}catch(_){}
+const paint=()=>{g2.classList.toggle("locked",!un);g2.setAttribute("aria-disabled",un?"false":"true");g2.textContent=un?"Regalo 2: el tatuaje de sello de amistad":"Regalo 2: Tienes que descubrir qué es"};paint();
+window.__unlockGift2=()=>{un=true;try{localStorage.setItem(K,"1")}catch(_){}paint()};
+const setM=v=>{menu.hidden=!v;btn.setAttribute("aria-expanded",v?"true":"false")};
+const ex=["png","jpg","jpeg","webp"];let ei=0;gi.onerror=()=>{if(++ei<ex.length)gi.src="regalos/funko-kakashi."+ex[ei]};
+const openK=()=>{prev=document.activeElement;if(!gi.getAttribute("src"))gi.src="regalos/funko-kakashi."+ex[0];gk.hidden=false;gx.focus();if(typeof fiesta==="function")fiesta(.5)};
+const closeK=()=>{gk.hidden=true;if(prev&&prev.focus)prev.focus();prev=null};
+btn.addEventListener("click",e=>{e.stopPropagation();setM(menu.hidden)});
+document.addEventListener("click",e=>{if(!menu.hidden&&!menu.contains(e.target)&&!btn.contains(e.target))setM(false)});
+menu.addEventListener("click",e=>{const b=e.target.closest("button[data-gift]");if(!b)return;if(b.dataset.gift==="2"&&!un)return;setM(false);if(b.dataset.gift==="1")openK();else if(window.__openVale)window.__openVale()});
+gx.addEventListener("click",closeK);gk.addEventListener("click",e=>{if(e.target===gk)closeK()});
+addEventListener("keydown",e=>{if(e.key!=="Escape")return;if(!gk.hidden){e.stopPropagation();closeK()}else if(!menu.hidden){e.stopPropagation();setM(false);btn.focus()}},true)}
 /* Regalos en la pantalla de carga */
 {const bgf=document.getElementById("bgf"),mod=document.getElementById("bmod"),mb=document.getElementById("bmb");
 const BOX='<svg class="gbox" viewBox="0 0 96 96" aria-hidden="true"><rect x="14" y="44" width="68" height="44" rx="6" fill="#ff5fa2"/><rect x="42" y="44" width="12" height="44" fill="#ffd23f"/><g class="lid"><rect x="10" y="30" width="76" height="18" rx="5" fill="#b79cff"/><rect x="42" y="30" width="12" height="18" fill="#ffd23f"/><path d="M48 30C40 12 24 18 31 26c4 4 17 4 17 4zM48 30c8-18 24-12 17-4-4 4-17 4-17 4z" fill="#ffd23f"/></g></svg>';
@@ -2278,7 +2337,7 @@ window.__bgf=bgf}
 {const SKIP={alt:true,shift:true,ctrl:false,code:"KeyS"};
 const b=document.getElementById("boot"),box=document.getElementById("bcd"),bar=b.querySelector("#bpb"),fill=bar.firstElementChild,pp=document.getElementById("bpp"),
 t0=performance.now(),A=Date.UTC(ANIO,11,21,3),S=A-30*864e5;
-const blk=[document.querySelector(".desk"),document.getElementById("settings-btn"),document.getElementById("settings-panel")].filter(Boolean);
+const blk=[document.querySelector(".desk"),document.getElementById("settings-btn"),document.getElementById("gifts-btn"),document.getElementById("settings-panel")].filter(Boolean);
 let done=false,iv=0,pv=0,locked=Date.now()<A;
 const lock=v=>blk.forEach(e=>{e.inert=v;if(v)e.setAttribute("aria-hidden","true");else e.removeAttribute("aria-hidden")});
 const prog=p=>{p=Math.max(0,Math.min(100,p));fill.style.width=p+"%";pp.textContent=Math.floor(p)+"%";bar.setAttribute("aria-valuenow",Math.floor(p))};
